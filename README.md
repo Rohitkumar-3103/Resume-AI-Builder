@@ -74,7 +74,7 @@ ResumeCraft empowers job seekers and students to build recruiter-grade resumes, 
   8. **Compact One-Page**: High-density layout engineered to fit extensive experience onto a single page.
   9. **Timeline Career**: Chronological vertical timeline connector rail showing continuous career progression.
 - Custom theme color picker and accent bubble presets.
-- Profile picture upload with local asset storage.
+- Profile picture upload with local asset storage, plus **LinkedIn & GitHub** profile link fields.
 - Instant high-fidelity **PDF Export** (`html2pdf.js`) and **Word Export** (`.docx`).
 
 ### 7. 🛡️ AI Content Detector & Authenticity Auditor
@@ -89,7 +89,7 @@ ResumeCraft empowers job seekers and students to build recruiter-grade resumes, 
 - Provides expandable, high-scoring model answers customized to the candidate's background.
 
 ### 9. 🌓 Theme Studio & Command Center
-- Full **Dark Mode & Light Mode** support across every component with persistent local storage.
+- Full **Dark Mode & Light Mode** support across every component with persistent local storage, paired with an always-visible light-backed brand logo and SVG favicon.
 - Interactive Career Readiness circular gauge with live health dots and status indicators.
 - Quick search and filtering across saved resumes by all 9 template categories.
 - Color-coded action buttons for every document: **Match JD** (Emerald Green), **AI Audit** (Violet), and **Delete** (Coral Red).
@@ -121,12 +121,14 @@ ResumeCraft empowers job seekers and students to build recruiter-grade resumes, 
 ```text
 ResumeCraft (Resume AI Builder)
 ├── backend/
+│   ├── middleware/
+│   │   └── auth.js              # JWT verification middleware
 │   ├── routes/
 │   │   ├── aiRoutes.js          # Gemini Flash endpoints (ATS Matcher, Parser, Coach, Detector)
 │   │   ├── authRoutes.js        # JWT Registration & Login with bcryptjs
 │   │   └── resumeRoutes.js      # Owner-secured CRUD and profile picture uploads
 │   ├── models/
-│   │   ├── Resume.js            # Comprehensive Resume schema
+│   │   ├── Resume.js            # Comprehensive Resume schema (with LinkedIn & GitHub links)
 │   │   └── User.js              # User credentials schema
 │   ├── utils/
 │   │   ├── ipv4Fetch.js         # Robust network fetch with DNS resolution
@@ -134,6 +136,8 @@ ResumeCraft (Resume AI Builder)
 │   └── server.js                # Express app entry point (Port 5001)
 │
 └── frontend/
+    ├── public/
+    │   └── resumecraft-icon.svg # Always-visible light-backed SVG favicon
     └── src/
         ├── pages/
         │   ├── Dashboard.jsx        # Command Center with Career Gauge & Module Showcase
@@ -142,7 +146,6 @@ ResumeCraft (Resume AI Builder)
         │   ├── CoverTemplates.jsx   # Academic CoverCraft 3-column template showcase
         │   ├── CoverPageBuilder.jsx # Live Academic Cover Page Generator & PDF Exporter
         │   ├── InterviewCoach.jsx   # AI Mock Interview Coach
-        │   ├── CareerPlaybook.jsx   # Tips & Action Verbs Playbook
         │   ├── Editor.jsx           # Live split-screen Resume Builder (9 Templates)
         │   ├── Login.jsx            # Authentication: Sign In with interactive stage
         │   └── Register.jsx         # Authentication: Sign Up with interactive stage
@@ -155,7 +158,10 @@ ResumeCraft (Resume AI Builder)
         │   ├── ResumePreview.jsx        # Real-time resume layout engine (9 ATS layouts)
         │   ├── ResumeProcessingHub.jsx  # Animated 3-step scanner & recruiter checklist
         │   ├── ResumeAnalysisSection.jsx# 10-Parameter explainable score dashboard
+        │   ├── ResumeScoringShowcase.jsx# Interactive 10-parameter scoring showcase
         │   └── HowItWorksSection.jsx    # Visual user journey walkthrough
+        ├── utils/
+        │   └── wordExport.js            # Word (.docx) export helper
         └── services/
             └── api.js                   # Axios client wrappers with JWT interceptors
 ```
