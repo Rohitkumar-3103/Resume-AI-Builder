@@ -11,7 +11,14 @@ import React, { useState, useEffect, useRef } from "react";
  * - Exciting sign-in / sign-up process animation with celebration arms, bouncing, and sparkles when isLoading is active
  * - Periodic natural blinking and organic breathing
  */
-const AnimatedCharacters = ({ activeField, isPasswordShown, isLoading = false, isTyping = false }) => {
+const AnimatedCharacters = ({
+  activeField,
+  isPasswordShown,
+  isLoading = false,
+  isTyping = false,
+  isLampOn: controlledLampOn,
+  onToggleLamp,
+}) => {
   const containerRef = useRef(null);
   const [pupilOffset, setPupilOffset] = useState({ x: 0, y: 0 });
   const [yellowBeakAngle, setYellowBeakAngle] = useState(0);
@@ -108,8 +115,10 @@ const AnimatedCharacters = ({ activeField, isPasswordShown, isLoading = false, i
 
   const isCoveringEyes = activeField === "password" && !isPasswordShown && !isLoading;
   const isPeeking = activeField === "password" && isPasswordShown && !isLoading;
-  const [isLampOn, setIsLampOn] = useState(true);
+  const [internalLampOn, setInternalLampOn] = useState(true);
   const [isPullingCord, setIsPullingCord] = useState(false);
+
+  const isLampOn = controlledLampOn !== undefined ? controlledLampOn : internalLampOn;
 
   const handleToggleLamp = (e) => {
     if (e) {
@@ -118,7 +127,11 @@ const AnimatedCharacters = ({ activeField, isPasswordShown, isLoading = false, i
     }
     setIsPullingCord(true);
     setTimeout(() => setIsPullingCord(false), 280);
-    setIsLampOn(prev => !prev);
+    if (onToggleLamp) {
+      onToggleLamp();
+    } else {
+      setInternalLampOn(prev => !prev);
+    }
   };
 
   return (

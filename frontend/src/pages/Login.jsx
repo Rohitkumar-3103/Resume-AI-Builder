@@ -78,6 +78,7 @@ const Login = ({ onLogin }) => {
   };
 
   const currentField = focusedField || activeField;
+  const [isLampOn, setIsLampOn] = useState(true);
 
   return (
     <div className="char-auth-page-wrapper">
@@ -91,6 +92,8 @@ const Login = ({ onLogin }) => {
             isPasswordShown={showPassword}
             isLoading={loading}
             isTyping={isTyping}
+            isLampOn={isLampOn}
+            onToggleLamp={() => setIsLampOn((prev) => !prev)}
           />
         </div>
 
@@ -98,6 +101,13 @@ const Login = ({ onLogin }) => {
             RIGHT COLUMN: CLEAN LOGIN FORM
             ======================================================== */}
         <div className="char-auth-form-side">
+          {!isLampOn && (
+            <div className="char-lamp-off-hint">
+              <span className="char-lamp-off-icon">💡</span>
+              <p>Lights off! Pull the lamp cord to illuminate &amp; sign in.</p>
+            </div>
+          )}
+          <div className={`char-auth-form-content ${isLampOn ? "is-visible" : "is-hidden"}`}>
           {/* Official ResumeCraft Logo (Animated Float) */}
           <Link to="/" className="char-auth-logo-link" title="ResumeCraft">
             <img
@@ -278,6 +288,7 @@ const Login = ({ onLogin }) => {
                 Sign up
               </Link>
             </p>
+          </div>
           </div>
         </div>
       </div>
