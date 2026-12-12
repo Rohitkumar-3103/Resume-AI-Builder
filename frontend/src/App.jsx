@@ -80,7 +80,14 @@ function App() {
               path="/resume-parser" 
               element={<ResumeParser />} 
             />
-            <Route path="/templates" element={<CoverTemplates />} />
+            <Route 
+              path="/templates" 
+              element={
+                <ProtectedRoute>
+                  <CoverTemplates />
+                </ProtectedRoute>
+              } 
+            />
             <Route path="/create" element={<CoverPageBuilder />} />
             <Route path="/create-cover" element={<CoverPageBuilder />} />
             <Route path="/cover-page" element={<CoverPageBuilder />} />
