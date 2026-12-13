@@ -12,7 +12,8 @@
     "test:ai": "node test/test_ai.js",
     "test:gemini": "node test/test_suite.js",
     "test:detect": "node test/test_ai_detection.js",
-    "test:upload": "node test/test_upload.js"
+    "test:upload": "node test/test_upload.js",
+    "test:security": "node --test test/security.test.js"
   },
   "keywords": [],
   "author": "",

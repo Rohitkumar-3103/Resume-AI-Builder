@@ -50,29 +50,33 @@ app.use((err, req, res, next) => {
 
 const PORT = process.env.PORT || 5001;
 
-mongoose
-  .connect(process.env.MONGO_URI || "mongodb://localhost:27017/resume-builder")
-  .then(async () => {
-    console.log("MongoDB Connected");
-    try {
-      const User = require("./models/User");
-      const bcrypt = require("bcryptjs");
-      const existingDemo = await User.findOne({ email: "alex@example.com" });
-      if (!existingDemo) {
-        const hashedPassword = await bcrypt.hash("password123", 10);
-        await User.create({
-          name: "Alex Rivera",
-          email: "alex@example.com",
-          password: hashedPassword
-        });
-        console.log("Demo user alex@example.com seeded successfully");
+if (require.main === module) {
+  mongoose
+    .connect(process.env.MONGO_URI || "mongodb://localhost:27017/resume-builder")
+    .then(async () => {
+      console.log("MongoDB Connected");
+      try {
+        const User = require("./models/User");
+        const bcrypt = require("bcryptjs");
+        const existingDemo = await User.findOne({ email: "alex@example.com" });
+        if (!existingDemo) {
+          const hashedPassword = await bcrypt.hash("password123", 10);
+          await User.create({
+            name: "Alex Rivera",
+            email: "alex@example.com",
+            password: hashedPassword
+          });
+          console.log("Demo user alex@example.com seeded successfully");
+        }
+      } catch (e) {
+        console.log("Demo seed notice:", e.message);
       }
-    } catch (e) {
-      console.log("Demo seed notice:", e.message);
-    }
-  })
-  .catch(err => console.log(err));
+    })
+    .catch(err => console.log(err));
 
-app.listen(PORT, () => {
-  console.log(`Server Running on Port ${PORT}`);
-});
+  app.listen(PORT, () => {
+    console.log(`Server Running on Port ${PORT}`);
+  });
+}
+
+module.exports = app;
