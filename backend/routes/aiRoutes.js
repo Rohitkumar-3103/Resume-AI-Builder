@@ -10,21 +10,31 @@ try {
 const router = require("express").Router();
 const { GoogleGenerativeAI } = require("@google/generative-ai");
 const auth = require("../middleware/auth");
-const jwt = require("jsonwebtoken");
 const { calculateExplainableScore } = require("../utils/resumeScorer");
 
-const optionalAuth = (req, res, next) => {
-  const token = req.headers.authorization;
-  if (token && token.startsWith("Bearer ")) {
-    try {
-      const decoded = jwt.verify(token.split(" ")[1], process.env.JWT_SECRET);
-      req.user = decoded;
-    } catch (err) {
-      // Optional auth: proceed as guest
-    }
+// Lightweight in-memory rate limiter for /api/ai endpoints (30 requests / 15 min per user or IP)
+const AI_WINDOW_MS = 15 * 60 * 1000;
+const AI_MAX_REQUESTS = 30;
+const aiRateBuckets = new Map();
+
+function aiRateLimiter(req, res, next) {
+  const key = req.user?.id || req.ip || "anon";
+  const now = Date.now();
+  const bucket = aiRateBuckets.get(key);
+  if (!bucket || now - bucket.windowStart > AI_WINDOW_MS) {
+    aiRateBuckets.set(key, { windowStart: now, count: 1 });
+    return next();
   }
-  next();
-};
+  if (bucket.count >= AI_MAX_REQUESTS) {
+    return res.status(429).json({
+      message: "AI request limit reached. Please wait a few minutes before trying again."
+    });
+  }
+  bucket.count += 1;
+  return next();
+}
+
+router.use(aiRateLimiter);
 
 // Initialize Gemini API Client if API key is provided
 let genAI;
@@ -393,12 +403,22 @@ async function extractPdfText(buffer) {
   throw new Error("Could not extract readable text from this PDF. Please ensure the document is not an image scan or password-protected.");
 }
 
+const ALLOWED_MIME_TYPES = new Set([
+  "application/pdf",
+  "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+  "application/msword",
+  "text/plain",
+  "application/octet-stream"
+]);
+
 const resumeUpload = multer({
   storage: multer.memoryStorage(),
-  limits: { fileSize: 10 * 1024 * 1024 }, // 10MB limit
+  limits: { fileSize: 5 * 1024 * 1024 }, // 5MB limit
   fileFilter: (req, file, cb) => {
     const ext = path.extname(file.originalname).toLowerCase();
-    if (ext === ".pdf" || ext === ".docx" || ext === ".doc" || ext === ".txt") {
+    const validExt = ext === ".pdf" || ext === ".docx" || ext === ".doc" || ext === ".txt";
+    const validMime = ALLOWED_MIME_TYPES.has(file.mimetype);
+    if (validExt && validMime) {
       cb(null, true);
     } else {
       cb(new Error("Supported formats: PDF, DOCX, DOC, TXT"));
@@ -407,7 +427,7 @@ const resumeUpload = multer({
 });
 
 // 6. Upload & Parse Resume File (PDF / DOCX / TXT) or raw text into Structured JSON + 10-Parameter Scoring Analysis (QuillBio standard)
-router.post("/parse-resume-file", optionalAuth, (req, res, next) => {
+router.post("/parse-resume-file", auth, (req, res, next) => {
   resumeUpload.single("file")(req, res, (err) => {
     if (err) {
       return res.status(400).json({ message: err.message || "File upload error" });

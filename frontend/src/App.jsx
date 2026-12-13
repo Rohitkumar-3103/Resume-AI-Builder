@@ -77,9 +77,13 @@ function App() {
                 </ProtectedRoute>
               } 
             />
-            <Route 
-              path="/resume-parser" 
-              element={<ResumeParser />} 
+            <Route
+              path="/resume-parser"
+              element={
+                <ProtectedRoute>
+                  <ResumeParser />
+                </ProtectedRoute>
+              }
             />
             <Route path="/skill-gap" element={<SkillSyncHub />} />
             <Route path="/recommendations" element={<SkillSyncHub />} />
