@@ -82,19 +82,13 @@ ResumeCraft empowers job seekers and students to build recruiter-grade resumes, 
 - Flags overused clichés ("spearheaded", "beacon", "orchestrated", "pivotal role").
 - Includes an **AI Humanizer** that rewrites content with natural human cadence, active voice, and authentic impact metrics.
 
-### 8. 🎙️ AI Technical & Behavioral Interview Coach
-- Generates 5 tailored, realistic interview questions (Technical Architecture, Behavioral STAR method, Situational) based on the candidate's actual projects and the target job description.
-- Explains hidden recruiter intent ("Why the interviewer asks this").
-- Outlines must-hit talking points and red-flag pitfalls to avoid.
-- Provides expandable, high-scoring model answers customized to the candidate's background.
-
-### 9. 🌓 Theme Studio & Command Center
+### 8. 🌓 Theme Studio & Command Center
 - Full **Dark Mode & Light Mode** support across every component with persistent local storage, paired with an always-visible light-backed brand logo and SVG favicon.
 - Interactive Career Readiness circular gauge with live health dots and status indicators.
 - Quick search and filtering across saved resumes by all 9 template categories.
 - Color-coded action buttons for every document: **Match JD** (Emerald Green), **AI Audit** (Violet), and **Delete** (Coral Red).
 
-### 10. 🎭 Interactive Animated Character Stage & Cyberpunk Neon Auth System
+### 9. 🎭 Interactive Animated Character Stage & Cyberpunk Neon Auth System
 - **4 Expressive Characters (Purple, Pink, Yellow, Orange)**:
   - **Trigonometric Mouse Cursor Tracking**: Real-time pupil tracking across the screen using `Math.atan2`, paired with body tilts and Yellow's seesaw beak rotation.
   - **3-Tier Decoupled SVG Architecture**: Nested layers separate slide-up entrance animations, continuous organic breathing loops, and live cursor tilts so motions never conflict.
@@ -114,7 +108,7 @@ ResumeCraft empowers job seekers and students to build recruiter-grade resumes, 
   - Floating animated sparkles around glowing gradient submit pill buttons.
   - Full Dark & Light theme overrides with Chrome `-webkit-autofill` background color preservation.
 
-### 11. 🧭 SkillSync AI — Skill Gap Analyzer, Recommendations & History
+### 10. 🧭 SkillSync AI — Skill Gap Analyzer, Recommendations & History
 - **Skill Gap & Visual Charts (`/skill-gap`)**: Load any saved resume or paste resume text & target job descriptions (or pick built-in role presets), categorize **Matched**, **Partial / Adjacent**, and **Missing** skills, and visualize readiness with an SVG match donut gauge and category coverage bars (`SkillVisualizations.jsx`).
 - **Course & Project Recommendations (`/recommendations`)**: Targeted learning resources, official documentation links, and portfolio project ideas tailored to close missing skill gaps.
 - **Analysis History (`/history`)**: Saved `localStorage` snapshots of past resume-vs-JD comparisons with one-click reopen and delete.
@@ -150,7 +144,6 @@ ResumeCraft (Resume AI Builder)
         │   ├── ResumeParser.jsx     # PDF/DOCX Upload, Processing Hub & 10-Parameter Report
         │   ├── CoverTemplates.jsx   # Academic CoverCraft 3-column template showcase
         │   ├── CoverPageBuilder.jsx # Live Academic Cover Page Generator & PDF Exporter
-        │   ├── InterviewCoach.jsx   # AI Mock Interview Coach
         │   ├── SkillSyncHub.jsx     # SkillSync AI: Skill Gap & Charts, Recommendations & History
         │   ├── Editor.jsx           # Live split-screen Resume Builder (9 Templates)
         │   ├── Login.jsx            # Authentication: Sign In with interactive stage
