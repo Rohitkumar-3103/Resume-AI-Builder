@@ -252,15 +252,27 @@ body.dark-theme .hiw-icon-badge.badge-mint {
    Left Panel: Mockup Window & Score Dashboard
    -------------------------------------------------------------------------- */
 .ra-mockup-window {
+  position: relative;
+  overflow: hidden;
   background: var(--sc-card-bg);
-  border-radius: 20px;
+  border-radius: 22px;
   border: 1px solid var(--sc-card-border);
-  box-shadow: 0 16px 36px -10px rgba(6, 78, 59, 0.08), 0 1px 3px rgba(0, 0, 0, 0.02);
-  padding: 22px 22px;
+  box-shadow: 0 20px 44px -12px rgba(6, 78, 59, 0.12), 0 2px 6px rgba(0, 0, 0, 0.03);
+  padding: 24px;
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 14px;
   justify-content: flex-start;
+}
+
+.ra-mockup-window::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, #10b981, #3b82f6, #8b5cf6);
 }
 
 /* Score Overview Row (Circle + Progress Bars) */
@@ -318,11 +330,34 @@ body.dark-theme .ra-circle-bg {
   stroke: var(--sc-forest-green);
   stroke-width: 9;
   stroke-linecap: round;
-  transition: stroke-dashoffset 1s cubic-bezier(0.4, 0, 0.2, 1);
+  transition: stroke-dashoffset 1s cubic-bezier(0.4, 0, 0.2, 1), stroke 0.4s ease;
 }
 
-body.dark-theme .ra-circle-progress {
+.ra-circle-progress.status-ready {
   stroke: #10b981;
+  filter: drop-shadow(0 0 8px rgba(16, 185, 129, 0.35));
+}
+
+.ra-circle-progress.status-polish {
+  stroke: #f59e0b;
+  filter: drop-shadow(0 0 8px rgba(245, 158, 11, 0.35));
+}
+
+.ra-circle-progress.status-revision {
+  stroke: #ef4444;
+  filter: drop-shadow(0 0 8px rgba(239, 68, 68, 0.35));
+}
+
+body.dark-theme .ra-circle-progress.status-ready {
+  stroke: #34d399;
+}
+
+body.dark-theme .ra-circle-progress.status-polish {
+  stroke: #fbbf24;
+}
+
+body.dark-theme .ra-circle-progress.status-revision {
+  stroke: #f87171;
 }
 
 .ra-circle-text {
@@ -432,8 +467,8 @@ body.dark-theme .ra-status-pill.status-revision {
 
 .ra-bar-track {
   width: 100%;
-  height: 5px;
-  background: #f3f4f6;
+  height: 7px;
+  background: #e5e7eb;
   border-radius: 999px;
   overflow: hidden;
 }
@@ -449,19 +484,27 @@ body.dark-theme .ra-bar-track {
 }
 
 .ra-bar-green {
-  background: var(--sc-forest-green);
+  background: linear-gradient(90deg, #059669, #10b981);
 }
 
 body.dark-theme .ra-bar-green {
-  background: #10b981;
+  background: linear-gradient(90deg, #10b981, #34d399);
 }
 
 .ra-bar-amber {
-  background: #ea580c;
+  background: linear-gradient(90deg, #d97706, #f59e0b);
 }
 
 body.dark-theme .ra-bar-amber {
-  background: #f59e0b;
+  background: linear-gradient(90deg, #f59e0b, #fbbf24);
+}
+
+.ra-bar-red {
+  background: linear-gradient(90deg, #dc2626, #f87171);
+}
+
+body.dark-theme .ra-bar-red {
+  background: linear-gradient(90deg, #ef4444, #f87171);
 }
 
 /* Callout Row (Strength & Top Fix) */

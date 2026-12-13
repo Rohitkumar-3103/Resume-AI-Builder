@@ -65,6 +65,17 @@ const Navbar = ({ token, onLogout, theme, onToggleTheme }) => {
               <span className="nav-icon">📤</span>
               <span>Parse File</span>
             </Link>
+            <Link
+              to="/skill-gap"
+              className={`nav-link-item ${
+                ["/skill-gap", "/recommendations", "/history"].includes(location.pathname)
+                  ? "active-nav-link"
+                  : ""
+              }`}
+            >
+              <span className="nav-icon">🧭</span>
+              <span>Skill Sync</span>
+            </Link>
           </nav>
         )}
 
@@ -141,6 +152,9 @@ const Navbar = ({ token, onLogout, theme, onToggleTheme }) => {
                 </Link>
                 <Link to="/resume-parser" className={`mobile-nav-item ${isActive("/resume-parser")}`}>
                   <span className="nav-icon">📤</span> Parse PDF/DOCX
+                </Link>
+                <Link to="/skill-gap" className={`mobile-nav-item ${isActive("/skill-gap")}`}>
+                  <span className="nav-icon">🧭</span> Skill Sync
                 </Link>
                 <div className="mobile-drawer-footer">
                   <Link to="/editor/create" className="mobile-create-btn">

@@ -88,6 +88,11 @@ ResumeCraft empowers job seekers and students to build recruiter-grade resumes, 
 - Outlines must-hit talking points and red-flag pitfalls to avoid.
 - Provides expandable, high-scoring model answers customized to the candidate's background.
 
+### 11. 🧭 SkillSync AI — Skill Gap Analyzer, Recommendations & History
+- **Skill Gap & Visual Charts (`/skill-gap`)**: Load any saved resume or paste resume text & target job descriptions (or pick built-in role presets), categorize **Matched**, **Partial / Adjacent**, and **Missing** skills, and visualize readiness with an SVG match donut gauge and category coverage bars (`SkillVisualizations.jsx`).
+- **Course & Project Recommendations (`/recommendations`)**: Targeted learning resources, official documentation links, and portfolio project ideas tailored to close missing skill gaps.
+- **Analysis History (`/history`)**: Saved `localStorage` snapshots of past resume-vs-JD comparisons with one-click reopen and delete.
+
 ### 9. 🌓 Theme Studio & Command Center
 - Full **Dark Mode & Light Mode** support across every component with persistent local storage, paired with an always-visible light-backed brand logo and SVG favicon.
 - Interactive Career Readiness circular gauge with live health dots and status indicators.
@@ -146,6 +151,7 @@ ResumeCraft (Resume AI Builder)
         │   ├── CoverTemplates.jsx   # Academic CoverCraft 3-column template showcase
         │   ├── CoverPageBuilder.jsx # Live Academic Cover Page Generator & PDF Exporter
         │   ├── InterviewCoach.jsx   # AI Mock Interview Coach
+        │   ├── SkillSyncHub.jsx     # SkillSync AI: Skill Gap & Charts, Recommendations & History
         │   ├── Editor.jsx           # Live split-screen Resume Builder (9 Templates)
         │   ├── Login.jsx            # Authentication: Sign In with interactive stage
         │   └── Register.jsx         # Authentication: Sign Up with interactive stage
@@ -157,10 +163,12 @@ ResumeCraft (Resume AI Builder)
         │   ├── ResumeForm.jsx           # Multi-section editor accordion (9 template cards)
         │   ├── ResumePreview.jsx        # Real-time resume layout engine (9 ATS layouts)
         │   ├── ResumeProcessingHub.jsx  # Animated 3-step scanner & recruiter checklist
-        │   ├── ResumeAnalysisSection.jsx# 10-Parameter explainable score dashboard
+        │   ├── ResumeAnalysisSection.jsx# 10-Parameter explainable score dashboard (score-band colors)
         │   ├── ResumeScoringShowcase.jsx# Interactive 10-parameter scoring showcase
+        │   ├── SkillVisualizations.jsx  # SVG Match Donut Gauge & Category Coverage Bars
         │   └── HowItWorksSection.jsx    # Visual user journey walkthrough
         ├── utils/
+        │   ├── skillGapEngine.js        # Deterministic skill extraction, gap scoring & history store
         │   └── wordExport.js            # Word (.docx) export helper
         └── services/
             └── api.js                   # Axios client wrappers with JWT interceptors

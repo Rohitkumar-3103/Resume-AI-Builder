@@ -183,6 +183,8 @@ const ResumeAnalysisSection = ({
     };
   };
 
+  const getBarClass = (val) => (val >= 75 ? "ra-bar-green" : val >= 60 ? "ra-bar-amber" : "ra-bar-red");
+
   const statusBadge = getStatusBadge(score, status);
 
   // Map parameters with dynamic score and personalized feedback if analysis is provided
@@ -225,7 +227,7 @@ const ResumeAnalysisSection = ({
                       r={radius}
                     />
                     <circle
-                      className="ra-circle-progress"
+                      className={`ra-circle-progress ${statusBadge.className}`}
                       cx="55"
                       cy="55"
                       r={radius}
@@ -282,7 +284,7 @@ const ResumeAnalysisSection = ({
                   </div>
                   <div className="ra-bar-track">
                     <div
-                      className={`ra-bar-fill ${metrics.projects >= 75 ? "ra-bar-green" : "ra-bar-amber"}`}
+                      className={`ra-bar-fill ${getBarClass(metrics.projects)}`}
                       style={{ width: `${metrics.projects}%` }}
                     ></div>
                   </div>
@@ -296,7 +298,7 @@ const ResumeAnalysisSection = ({
                   </div>
                   <div className="ra-bar-track">
                     <div
-                      className={`ra-bar-fill ${metrics.impact >= 75 ? "ra-bar-green" : "ra-bar-amber"}`}
+                      className={`ra-bar-fill ${getBarClass(metrics.impact)}`}
                       style={{ width: `${metrics.impact}%` }}
                     ></div>
                   </div>
@@ -310,7 +312,7 @@ const ResumeAnalysisSection = ({
                   </div>
                   <div className="ra-bar-track">
                     <div
-                      className={`ra-bar-fill ${metrics.technicalSkills >= 75 ? "ra-bar-green" : "ra-bar-amber"}`}
+                      className={`ra-bar-fill ${getBarClass(metrics.technicalSkills)}`}
                       style={{ width: `${metrics.technicalSkills}%` }}
                     ></div>
                   </div>
@@ -324,7 +326,7 @@ const ResumeAnalysisSection = ({
                   </div>
                   <div className="ra-bar-track">
                     <div
-                      className={`ra-bar-fill ${metrics.atsFormatting >= 75 ? "ra-bar-green" : "ra-bar-amber"}`}
+                      className={`ra-bar-fill ${getBarClass(metrics.atsFormatting)}`}
                       style={{ width: `${metrics.atsFormatting}%` }}
                     ></div>
                   </div>
@@ -338,7 +340,7 @@ const ResumeAnalysisSection = ({
                   </div>
                   <div className="ra-bar-track">
                     <div
-                      className={`ra-bar-fill ${metrics.brevity >= 75 ? "ra-bar-green" : "ra-bar-amber"}`}
+                      className={`ra-bar-fill ${getBarClass(metrics.brevity)}`}
                       style={{ width: `${metrics.brevity}%` }}
                     ></div>
                   </div>

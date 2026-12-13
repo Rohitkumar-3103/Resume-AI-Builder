@@ -8,6 +8,7 @@ import ATSBeater from "./pages/ATSBeater";
 import ResumeParser from "./pages/ResumeParser";
 import CoverTemplates from "./pages/CoverTemplates";
 import CoverPageBuilder from "./pages/CoverPageBuilder";
+import SkillSyncHub from "./pages/SkillSyncHub";
 import Navbar from "./components/Navbar";
 
 function App() {
@@ -80,6 +81,9 @@ function App() {
               path="/resume-parser" 
               element={<ResumeParser />} 
             />
+            <Route path="/skill-gap" element={<SkillSyncHub />} />
+            <Route path="/recommendations" element={<SkillSyncHub />} />
+            <Route path="/history" element={<SkillSyncHub />} />
             <Route 
               path="/templates" 
               element={

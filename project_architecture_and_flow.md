@@ -59,7 +59,8 @@ ResumeCraft (Resume AI Builder)/
     │   │   ├── ResumeForm.jsx           # Multi-section resume input editor (9 ATS template cards)
     │   │   ├── ResumePreview.jsx        # Real-time resume layout engine (9 native ATS layouts)
     │   │   ├── ResumeProcessingHub.jsx  # Animated 3-step scanner & 5-stage recruiter checklist
-    │   │   ├── ResumeAnalysisSection.jsx# 10-Parameter explainable score dashboard
+    │   │   ├── ResumeAnalysisSection.jsx# 10-Parameter explainable score dashboard (score-band colors)
+    │   │   ├── SkillVisualizations.jsx  # SVG Match Donut Gauge & Category Coverage Bars
     │   │   └── HowItWorksSection.jsx    # Visual user journey walkthrough
     │   ├── pages/
     │   │   ├── Dashboard.jsx       # Command Center: Career Readiness gauge, 3 AI module cards, and document workspace
@@ -68,12 +69,14 @@ ResumeCraft (Resume AI Builder)/
     │   │   ├── CoverTemplates.jsx  # Academic CoverCraft 3-column template showcase gallery
     │   │   ├── CoverPageBuilder.jsx# Live Academic Cover Page Generator with solo/group & instant PDF export
     │   │   ├── InterviewCoach.jsx  # AI Mock Interview Coach (STAR behavioral & technical questions)
-        │   │   ├── Editor.jsx          # Live split-screen visual editor (9 templates) with PDF/Word download
+    │   │   ├── SkillSyncHub.jsx    # SkillSync AI: Skill Gap & Charts, Recommendations & History (/skill-gap, /recommendations, /history)
+    │   │   ├── Editor.jsx          # Live split-screen visual editor (9 templates) with PDF/Word download
     │   │   ├── Login.jsx           # Cyberpunk auth sign-in with interactive character stage
     │   │   └── Register.jsx        # Cyberpunk auth sign-up with interactive character stage
     │   ├── services/
     │   │   └── api.js              # Axios client wrappers with automatic JWT Authorization header
     │   ├── utils/
+    │   │   ├── skillGapEngine.js   # Deterministic skill gap analyzer, presets & localStorage history
     │   │   └── wordExport.js       # Word (.docx) export generator
     │   ├── App.css
     │   ├── App.jsx                 # React Router v7 route guarding, theme bindings & full route mapping
