@@ -6,6 +6,11 @@ const jwt = require("jsonwebtoken");
 router.post("/register", async (req, res) => {
   try {
     const { name, email, password } = req.body;
+    if (!name || !email || !password || String(password).length < 6) {
+      return res.status(400).json({
+        message: "Name, email, and a password of at least 6 characters are required"
+      });
+    }
 
     const existingUser = await User.findOne({ email });
     if (existingUser) {
@@ -22,7 +27,11 @@ router.post("/register", async (req, res) => {
       password: hashedPassword
     });
 
-    res.json(user);
+    res.status(201).json({
+      id: user._id,
+      name: user.name,
+      email: user.email
+    });
   } catch (error) {
     res.status(500).json({ message: error.message });
   }

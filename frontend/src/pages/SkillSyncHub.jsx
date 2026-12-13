@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import { getResumes } from "../services/api";
 import SkillVisualizations from "../components/SkillVisualizations";
@@ -27,7 +27,7 @@ function pathToTab(pathname) {
 export default function SkillSyncHub() {
   const location = useLocation();
   const navigate = useNavigate();
-  const [activeTab, setActiveTab] = useState(() => pathToTab(location.pathname));
+  const activeTab = pathToTab(location.pathname);
 
   const [resumes, setResumes] = useState([]);
   const [selectedResumeId, setSelectedResumeId] = useState("");
@@ -46,10 +46,6 @@ export default function SkillSyncHub() {
       roleTitle: ROLE_PRESETS[0].title
     });
   });
-
-  useEffect(() => {
-    setActiveTab(pathToTab(location.pathname));
-  }, [location.pathname]);
 
   useEffect(() => {
     const token = localStorage.getItem("token");
@@ -90,13 +86,12 @@ export default function SkillSyncHub() {
     setCurrentAnalysis(result);
     const updatedHistory = saveAnalysisToHistory(result);
     setHistory(updatedHistory);
-    setActiveTab("compare");
+    navigate("/skill-gap");
   };
 
   const handleLoadFromHistory = (item) => {
     setCurrentAnalysis(item);
     setRoleTitle(item.roleTitle);
-    setActiveTab("compare");
     navigate("/skill-gap");
   };
 
@@ -127,10 +122,7 @@ export default function SkillSyncHub() {
             role="tab"
             aria-selected={activeTab === tab.id}
             className={`skillsync-tab ${activeTab === tab.id ? "is-active" : ""}`}
-            onClick={() => {
-              setActiveTab(tab.id);
-              navigate(tab.path);
-            }}
+            onClick={() => navigate(tab.path)}
           >
             <span>{tab.icon}</span>
             <span>{tab.label}</span>
