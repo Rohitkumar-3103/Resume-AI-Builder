@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+import { useState, useEffect, useCallback } from "react";
 import { getResumes, getInterviewPrep } from "../services/api";
 
 const InterviewCoach = () => {
@@ -13,24 +13,9 @@ const InterviewCoach = () => {
   const [prepResult, setPrepResult] = useState(null);
   const [openAnswerId, setOpenAnswerId] = useState(null);
 
-  useEffect(() => {
-    const fetchResumesList = async () => {
-      try {
-        const data = await getResumes();
-        setResumes(data);
-        if (data.length > 0) {
-          handleSelectResume(data[0]._id, data);
-        }
-      } catch (err) {
-        console.error("Failed to load user resumes:", err);
-      }
-    };
-    fetchResumesList();
-  }, []);
-
-  const handleSelectResume = (id, list = resumes) => {
+  const handleSelectResume = useCallback((id, list) => {
     setSelectedResumeId(id);
-    const resume = list.find((r) => r._id === id);
+    const resume = (list || []).find((r) => r._id === id);
     if (!resume) return;
 
     const parts = [];
@@ -61,7 +46,22 @@ const InterviewCoach = () => {
     }
 
     setResumeText(parts.join("\n\n"));
-  };
+  }, []);
+
+  useEffect(() => {
+    const fetchResumesList = async () => {
+      try {
+        const data = await getResumes();
+        setResumes(data);
+        if (data.length > 0) {
+          handleSelectResume(data[0]._id, data);
+        }
+      } catch (err) {
+        console.error("Failed to load user resumes:", err);
+      }
+    };
+    fetchResumesList();
+  }, [handleSelectResume]);
 
   const handleGenerateQuestions = async (e) => {
     e.preventDefault();

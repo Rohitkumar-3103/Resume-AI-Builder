@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import { useState } from "react";
 import "./ResumeScoringShowcase.css";
 
 const PARAMETERS_LIST = [
@@ -135,9 +135,7 @@ const DEFAULT_PARAM_SCORES = {
 };
 
 const ResumeAnalysisSection = ({
-  analysis = null,
-  fileName = null,
-  isLive = false
+  analysis = null
 }) => {
   const [activeParam, setActiveParam] = useState(null);
 

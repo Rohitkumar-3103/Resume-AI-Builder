@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import { useParams, useNavigate, Link } from "react-router-dom";
 import { getResume, createResume, updateResume } from "../services/api";
 import ResumeForm from "../components/ResumeForm";
@@ -136,17 +136,21 @@ const Editor = () => {
       };
       fetchResume();
     } else {
-      setResumeData({
-        ...defaultResumeState,
-        personalInfo: { ...defaultResumeState.personalInfo },
-        coverLetter: { ...defaultResumeState.coverLetter },
-        education: [],
-        experience: [],
-        projects: [],
-        skills: []
-      });
-      setIsDirty(false);
+      const timer = setTimeout(() => {
+        setResumeData({
+          ...defaultResumeState,
+          personalInfo: { ...defaultResumeState.personalInfo },
+          coverLetter: { ...defaultResumeState.coverLetter },
+          education: [],
+          experience: [],
+          projects: [],
+          skills: []
+        });
+        setIsDirty(false);
+      }, 0);
+      return () => clearTimeout(timer);
     }
+    return undefined;
   }, [id]);
 
   const handleUpdateResumeData = (updater) => {

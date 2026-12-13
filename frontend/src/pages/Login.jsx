@@ -1,4 +1,4 @@
-import React, { useState, useRef } from "react";
+import { useState, useRef } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { login, register } from "../services/api";
 import AnimatedCharacters from "../components/AnimatedCharacters";
@@ -39,7 +39,7 @@ const Login = ({ onLogin }) => {
         if (loginErr.response?.data?.message === "User Not Found" || loginErr.response?.status === 400) {
           try {
             await register(userName, userEmail, "password123");
-          } catch (regErr) {
+          } catch {
             // Already registered
           }
           data = await login(userEmail, "password123");

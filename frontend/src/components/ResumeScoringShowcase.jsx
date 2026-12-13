@@ -1,4 +1,3 @@
-import React from "react";
 import HowItWorksSection from "./HowItWorksSection";
 import ResumeAnalysisSection from "./ResumeAnalysisSection";
 import "./ResumeScoringShowcase.css";

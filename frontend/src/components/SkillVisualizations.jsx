@@ -1,5 +1,3 @@
-import React from "react";
-
 /**
  * SVG & CSS visualizations ported from SkillSync AI and styled with ResumeCraft theme tokens.
  */

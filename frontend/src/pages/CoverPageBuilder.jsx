@@ -1,10 +1,11 @@
-import React, { useState, useEffect, useRef } from "react";
+import { useState, useEffect, useRef } from "react";
 import { useSearchParams, Link } from "react-router-dom";
-import CoverPreview, {
+import CoverPreview from "../components/CoverPreview";
+import {
   TEMPLATES,
   SUBMISSION_TYPES,
   DEFAULT_COVER_DATA
-} from "../components/CoverPreview";
+} from "../utils/coverTemplates";
 import iiitLogo from "../assets/iiit_allahabad.png";
 
 const COLOR_PRESETS = [
@@ -67,8 +68,12 @@ const CoverPageBuilder = () => {
   useEffect(() => {
     const urlTpl = searchParams.get("template");
     if (urlTpl && TEMPLATES.some((t) => t.id === urlTpl)) {
-      setFormData((prev) => ({ ...prev, templateId: urlTpl }));
+      const timer = setTimeout(() => {
+        setFormData((prev) => ({ ...prev, templateId: urlTpl }));
+      }, 0);
+      return () => clearTimeout(timer);
     }
+    return undefined;
   }, [searchParams]);
 
   const handleChange = (field, value) => {

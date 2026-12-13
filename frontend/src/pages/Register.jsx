@@ -1,4 +1,4 @@
-import React, { useState, useRef } from "react";
+import { useState, useRef } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { register, login } from "../services/api";
 import AnimatedCharacters from "../components/AnimatedCharacters";
@@ -54,7 +54,7 @@ const Register = ({ onLogin }) => {
     try {
       try {
         await register(defaultName, defaultEmail, "password123");
-      } catch (regErr) {
+      } catch {
         // already registered, proceed to login
       }
       const authData = await login(defaultEmail, "password123");

@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+import { useState, useEffect, useCallback } from "react";
 import { detectAIContent, humanizeAIContent } from "../services/api";
 
 const AIDetectorModal = ({
@@ -24,25 +24,7 @@ const AIDetectorModal = ({
   const [appliedSuccess, setAppliedSuccess] = useState(false);
   const [copiedSuccess, setCopiedSuccess] = useState(false);
 
-  useEffect(() => {
-    if (isOpen) {
-      setCurrentText(initialText || "");
-      setDetectionResult(null);
-      setDetectError("");
-      setHumanizeResult(null);
-      setHumanizeError("");
-      setAppliedSuccess(false);
-      setCopiedSuccess(false);
-      setActiveTab("overview");
-
-      // Auto-run detection if sufficient text is provided
-      if (initialText && initialText.trim().length >= 15) {
-        runDetection(initialText);
-      }
-    }
-  }, [isOpen, initialText]);
-
-  const runDetection = async (textToScan = currentText) => {
+  const runDetection = useCallback(async (textToScan) => {
     if (!textToScan || textToScan.trim().length < 15) {
       setDetectError("Please provide at least 15 characters of text to analyze AI patterns.");
       return;
@@ -63,7 +45,26 @@ const AIDetectorModal = ({
     } finally {
       setIsDetecting(false);
     }
-  };
+  }, [sectionType, jobTitle]);
+
+  useEffect(() => {
+    if (!isOpen) return undefined;
+    const timer = setTimeout(() => {
+      setCurrentText(initialText || "");
+      setDetectionResult(null);
+      setDetectError("");
+      setHumanizeResult(null);
+      setHumanizeError("");
+      setAppliedSuccess(false);
+      setCopiedSuccess(false);
+      setActiveTab("overview");
+
+      if (initialText && initialText.trim().length >= 15) {
+        runDetection(initialText);
+      }
+    }, 0);
+    return () => clearTimeout(timer);
+  }, [isOpen, initialText, runDetection]);
 
   const runHumanize = async () => {
     const textToHumanize = currentText;

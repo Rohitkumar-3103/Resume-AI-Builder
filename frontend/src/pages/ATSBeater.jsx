@@ -1,5 +1,5 @@
-import React, { useState, useEffect } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import { useState, useEffect, useCallback } from "react";
+import { Link } from "react-router-dom";
 import { getResumes, matchATS } from "../services/api";
 
 const SAMPLE_JOB_DESCRIPTIONS = [
@@ -49,7 +49,6 @@ Requirements:
 ];
 
 const ATSBeater = () => {
-  const navigate = useNavigate();
   const [resumes, setResumes] = useState([]);
   const [selectedResumeId, setSelectedResumeId] = useState("");
   const [resumeText, setResumeText] = useState("");
@@ -61,25 +60,9 @@ const ATSBeater = () => {
   const [activeTab, setActiveTab] = useState("overview"); // "overview" | "keywords" | "comparison" | "actionPlan"
   const [copiedKey, setCopiedKey] = useState("");
 
-  // Fetch saved resumes to easily select
-  useEffect(() => {
-    const fetchResumesList = async () => {
-      try {
-        const data = await getResumes();
-        setResumes(data);
-        if (data.length > 0) {
-          handleSelectResume(data[0]._id, data);
-        }
-      } catch (err) {
-        console.error("Failed to load user resumes:", err);
-      }
-    };
-    fetchResumesList();
-  }, []);
-
-  const handleSelectResume = (id, list = resumes) => {
+  const handleSelectResume = useCallback((id, list) => {
     setSelectedResumeId(id);
-    const resume = list.find((r) => r._id === id);
+    const resume = (list || []).find((r) => r._id === id);
     if (!resume) return;
 
     // Convert resume to text representation
@@ -119,7 +102,22 @@ const ATSBeater = () => {
     }
 
     setResumeText(parts.join("\n"));
-  };
+  }, []);
+
+  useEffect(() => {
+    const fetchResumesList = async () => {
+      try {
+        const data = await getResumes();
+        setResumes(data);
+        if (data.length > 0) {
+          handleSelectResume(data[0]._id, data);
+        }
+      } catch (err) {
+        console.error("Failed to load user resumes:", err);
+      }
+    };
+    fetchResumesList();
+  }, [handleSelectResume]);
 
   const handleLoadSampleJD = (sample) => {
     setJobDescription(sample.text);

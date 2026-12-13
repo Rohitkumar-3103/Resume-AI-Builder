@@ -1,10 +1,9 @@
-import React, { useEffect, useState, useMemo } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import { useEffect, useState, useMemo } from "react";
+import { Link } from "react-router-dom";
 import { getResumes, deleteResume, ASSET_URL } from "../services/api";
 import AIDetectorModal from "../components/AIDetectorModal";
 
 const Dashboard = () => {
-  const navigate = useNavigate();
   const [resumes, setResumes] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
@@ -20,21 +19,20 @@ const Dashboard = () => {
     jobTitle: ""
   });
 
-  const fetchResumes = async () => {
-    try {
-      setLoading(true);
-      const data = await getResumes();
-      setResumes(data);
-    } catch (err) {
-      console.error(err);
-      setError("Failed to fetch resumes. Please try again later.");
-    } finally {
-      setLoading(false);
-    }
-  };
-
   useEffect(() => {
-    fetchResumes();
+    const loadResumes = async () => {
+      try {
+        setLoading(true);
+        const data = await getResumes();
+        setResumes(data);
+      } catch (err) {
+        console.error(err);
+        setError("Failed to fetch resumes. Please try again later.");
+      } finally {
+        setLoading(false);
+      }
+    };
+    loadResumes();
   }, []);
 
   const handleAuditResume = (resume) => {

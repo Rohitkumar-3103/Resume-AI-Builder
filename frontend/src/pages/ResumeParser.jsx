@@ -1,4 +1,4 @@
-import React, { useState, useRef, useEffect } from "react";
+import { useState, useRef, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import { parseResumeFile, createResume } from "../services/api";
 import ResumeAnalysisSection from "../components/ResumeAnalysisSection";
@@ -21,10 +21,8 @@ const ResumeParser = () => {
   useEffect(() => {
     let timeouts = [];
     if (loading) {
-      setCurrentStage(0);
-      setProgress(18);
-
       const stageTimes = [
+        { time: 0, stage: 0, prog: 18 },
         { time: 700, stage: 1, prog: 38 },
         { time: 1600, stage: 2, prog: 62 },
         { time: 2600, stage: 3, prog: 80 },

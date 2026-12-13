@@ -11,6 +11,10 @@ import CoverPageBuilder from "./pages/CoverPageBuilder";
 import SkillSyncHub from "./pages/SkillSyncHub";
 import Navbar from "./components/Navbar";
 
+function ProtectedRoute({ token, children }) {
+  return token ? children : <Navigate to="/login" replace />;
+}
+
 function App() {
   const [token, setToken] = useState(localStorage.getItem("token"));
   const [theme, setTheme] = useState(localStorage.getItem("theme") || "dark");
@@ -42,11 +46,6 @@ function App() {
     setToken(null);
   };
 
-  // Protected route helper
-  const ProtectedRoute = ({ children }) => {
-    return token ? children : <Navigate to="/login" replace />;
-  };
-
   return (
     <Router>
       <div className="app-container">
@@ -64,7 +63,7 @@ function App() {
             <Route 
               path="/dashboard" 
               element={
-                <ProtectedRoute>
+                <ProtectedRoute token={token}>
                   <Dashboard />
                 </ProtectedRoute>
               } 
@@ -72,7 +71,7 @@ function App() {
             <Route 
               path="/ats-matcher" 
               element={
-                <ProtectedRoute>
+                <ProtectedRoute token={token}>
                   <ATSBeater />
                 </ProtectedRoute>
               } 
@@ -80,7 +79,7 @@ function App() {
             <Route
               path="/resume-parser"
               element={
-                <ProtectedRoute>
+                <ProtectedRoute token={token}>
                   <ResumeParser />
                 </ProtectedRoute>
               }
@@ -91,7 +90,7 @@ function App() {
             <Route 
               path="/templates" 
               element={
-                <ProtectedRoute>
+                <ProtectedRoute token={token}>
                   <CoverTemplates />
                 </ProtectedRoute>
               } 
@@ -103,7 +102,7 @@ function App() {
             <Route 
               path="/editor/create" 
               element={
-                <ProtectedRoute>
+                <ProtectedRoute token={token}>
                   <Editor />
                 </ProtectedRoute>
               } 
@@ -111,7 +110,7 @@ function App() {
             <Route 
               path="/editor/:id" 
               element={
-                <ProtectedRoute>
+                <ProtectedRoute token={token}>
                   <Editor />
                 </ProtectedRoute>
               } 

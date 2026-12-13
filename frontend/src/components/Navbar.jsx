@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+import { useState, useEffect } from "react";
 import { Link, useNavigate, useLocation } from "react-router-dom";
 import logoImg from "../assets/resumecraft.png";
 
@@ -18,7 +18,8 @@ const Navbar = ({ token, onLogout, theme, onToggleTheme }) => {
 
   // Close mobile menu on route change
   useEffect(() => {
-    setMobileMenuOpen(false);
+    const timer = setTimeout(() => setMobileMenuOpen(false), 0);
+    return () => clearTimeout(timer);
   }, [location.pathname]);
 
   const handleLogout = () => {

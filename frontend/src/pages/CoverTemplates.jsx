@@ -1,6 +1,7 @@
-import React, { useState } from "react";
+import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
-import CoverPreview, { TEMPLATES, DEFAULT_COVER_DATA } from "../components/CoverPreview";
+import CoverPreview from "../components/CoverPreview";
+import { TEMPLATES, DEFAULT_COVER_DATA } from "../utils/coverTemplates";
 
 const CATEGORIES = ["All", "Formal", "Minimal", "Professional", "Technical", "Research"];
 

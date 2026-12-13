@@ -1,4 +1,3 @@
-import React from "react";
 import { ASSET_URL } from "../services/api";
 
 const hexToRgb = (hex) => {

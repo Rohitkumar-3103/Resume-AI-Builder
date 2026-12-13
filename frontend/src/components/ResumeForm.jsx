@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import { useState } from "react";
 import { uploadImage, ASSET_URL, generateSummary, generateExperience, generateCoverLetter } from "../services/api";
 
 const ResumeForm = ({ resumeData, setResumeData, onOpenAIDetector }) => {
@@ -8,69 +8,6 @@ const ResumeForm = ({ resumeData, setResumeData, onOpenAIDetector }) => {
   const [aiSummarySuggestions, setAiSummarySuggestions] = useState(null);
   const [experienceLoadingIndex, setExperienceLoadingIndex] = useState(null);
   const [aiCoverLoading, setAiCoverLoading] = useState(false);
-
-  const handlePrefillSampleData = () => {
-    setResumeData({
-      ...resumeData,
-      title: "Software Engineer Resume",
-      template: resumeData.template || "Modern",
-      colorTheme: resumeData.colorTheme || "#aa3bff",
-      personalInfo: {
-        fullName: "Alex Rivera",
-        email: "alex.rivera@example.com",
-        phone: "+1 (555) 234-5678",
-        address: "San Francisco, CA",
-        jobTitle: "Senior Full Stack Engineer",
-        linkedin: "linkedin.com/in/alexrivera",
-        github: "github.com/alexrivera"
-      },
-      summary: "Results-driven Full Stack Engineer with 6+ years of experience building scalable web applications using React, Node.js, and MongoDB. Passionate about clean code, performance optimization, and AI integrations.",
-      skills: ["React.js", "Node.js", "Express", "MongoDB", "TypeScript", "REST APIs", "Tailwind CSS", "Docker", "Git"],
-      education: [
-        {
-          school: "University of California, Berkeley",
-          degree: "B.S. in Computer Science",
-          startDate: "Sep 2016",
-          endDate: "May 2020",
-          description: "Graduated with Honors. Coursework in Data Structures, Web Development, and Distributed Systems."
-        }
-      ],
-      experience: [
-        {
-          company: "TechNova Solutions",
-          role: "Senior Full Stack Engineer",
-          startDate: "Jan 2022",
-          endDate: "Present",
-          description: "• Architected microservices backend handling 1M+ daily active requests using Express and Node.js.\n• Led frontend redesign in React 19, improving page load performance by 40%."
-        },
-        {
-          company: "Innovate Labs",
-          role: "Software Developer",
-          startDate: "Jun 2020",
-          endDate: "Dec 2021",
-          description: "• Developed responsive SPAs using React and RESTful APIs.\n• Integrated OAuth 2.0 authentication and automated CI/CD deployment pipelines."
-        }
-      ],
-      projects: [
-        {
-          title: "AI-Powered Resume Builder",
-          technologies: "React 19, Express, MongoDB, Gemini AI",
-          link: "https://github.com/example/resume-builder",
-          description: "Built a full-stack MERN application enabling live PDF/Word exports, customizable templates, and AI content suggestions."
-        }
-      ],
-      coverLetter: {
-        recipientName: "Sarah Jenkins",
-        recipientTitle: "Head of Engineering",
-        companyName: "Acme Innovations Inc.",
-        jobTitle: "Senior Full Stack Engineer",
-        letterDate: "August 19, 2026",
-        salutation: "Dear Ms. Jenkins,",
-        body: "I am writing to express my strong interest in the Senior Full Stack Engineer position at Acme Innovations Inc. With over six years of experience developing robust web applications with React, Node.js, and modern cloud architectures, I am excited about the opportunity to contribute to your engineering team.\n\nThroughout my career at TechNova Solutions, I have successfully scaled backend microservices to process over 1 million daily requests while optimizing frontend performance. My experience aligns closely with your tech stack, and I thrive in collaborative environments focused on innovation and high-quality software delivery.\n\nThank you for considering my application. I look forward to discussing how my technical background and problem-solving skills make me a great fit for Acme Innovations.",
-        closing: "Sincerely,\nAlex Rivera"
-      }
-    });
-  };
 
   const handleGenerateSummary = async () => {
     const jobTitle = resumeData.personalInfo?.jobTitle;

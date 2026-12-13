@@ -34,7 +34,7 @@ function aiRateLimiter(req, res, next) {
   return next();
 }
 
-router.use(aiRateLimiter);
+router.use(auth, aiRateLimiter);
 
 // Initialize Gemini API Client if API key is provided
 let genAI;

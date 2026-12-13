@@ -1,4 +1,3 @@
-import React from "react";
 import "./ResumeScoringShowcase.css";
 
 const PROCESSING_STAGES = [
