@@ -440,13 +440,19 @@ router.post("/parse-resume-file", auth, (req, res, next) => {
 
     if (req.file) {
       const ext = path.extname(req.file.originalname).toLowerCase();
-      if (ext === ".pdf") {
-        extractedText = await extractPdfText(req.file.buffer);
-      } else if (ext === ".docx" || ext === ".doc") {
-        const result = await mammoth.extractRawText({ buffer: req.file.buffer });
-        extractedText = result.value;
-      } else {
-        extractedText = req.file.buffer.toString("utf8");
+      try {
+        if (ext === ".pdf") {
+          extractedText = await extractPdfText(req.file.buffer);
+        } else if (ext === ".docx" || ext === ".doc") {
+          const result = await mammoth.extractRawText({ buffer: req.file.buffer });
+          extractedText = result.value;
+        } else {
+          extractedText = req.file.buffer.toString("utf8");
+        }
+      } catch (extractErr) {
+        return res.status(400).json({
+          message: extractErr.message || "Could not extract readable text from the uploaded file."
+        });
       }
     } else if (req.body && req.body.text) {
       extractedText = req.body.text;

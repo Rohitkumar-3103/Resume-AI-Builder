@@ -228,7 +228,7 @@ test("7. Upload rejects MIME and extension mismatches", async () => {
   assert.match(data.message, /Supported formats/i);
 });
 
-test("8. Upload handles invalid/malformed PDF gracefully without crashing", async () => {
+test("8. Upload rejects invalid/malformed PDF with 400 and keeps server responsive", async () => {
   const form = new FormData();
   form.append("file", new Blob(["NOT_A_REAL_PDF_12345"], { type: "application/pdf" }), "broken.pdf");
 
@@ -237,9 +237,15 @@ test("8. Upload handles invalid/malformed PDF gracefully without crashing", asyn
     headers: { Authorization: `Bearer ${tokenA}` },
     body: form
   });
-  assert.ok(res.status === 400 || res.status === 500);
+  assert.equal(res.status, 400);
   const data = await res.json();
   assert.ok(data.message);
+
+  // Confirm server remains healthy and responsive after malformed upload
+  const ping = await fetch(`${baseUrl}/api/resumes`, {
+    headers: { Authorization: `Bearer ${tokenA}` }
+  });
+  assert.equal(ping.status, 200);
 });
 
 test("9. AI API rate limiter enforces 429 after 30 authenticated requests", async () => {
