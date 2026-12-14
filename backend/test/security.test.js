@@ -275,3 +275,10 @@ test("9. AI API rate limiter enforces 429 after 30 authenticated requests", asyn
   const body = await limited.json();
   assert.match(body.message, /limit reached/i);
 });
+
+test("10. Health endpoint reports server readiness", async () => {
+  const res = await fetch(`${baseUrl}/health`);
+  assert.equal(res.status, 200);
+  const data = await res.json();
+  assert.equal(data.ok, true);
+});

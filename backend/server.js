@@ -20,8 +20,31 @@ const aiRoutes = require("./routes/aiRoutes");
 
 const app = express();
 
-app.use(cors());
+const allowedOrigins = (process.env.CORS_ORIGINS || "http://localhost:5173")
+  .split(",")
+  .map((o) => o.trim())
+  .filter(Boolean);
+
+app.use(
+  cors({
+    origin(origin, cb) {
+      if (!origin || allowedOrigins.includes(origin)) {
+        return cb(null, true);
+      }
+      return cb(new Error("CORS: Origin not allowed"));
+    },
+    credentials: true
+  })
+);
 app.use(express.json({ limit: "1mb" }));
+
+app.get("/health", (_req, res) => {
+  res.json({
+    ok: true,
+    env: process.env.NODE_ENV || "development",
+    mongoConnected: mongoose.connection.readyState === 1
+  });
+});
 
 // Ensure uploads folder exists
 const uploadsDir = path.join(__dirname, "uploads");
@@ -51,25 +74,32 @@ app.use((err, req, res, next) => {
 const PORT = process.env.PORT || 5001;
 
 if (require.main === module) {
+  if (process.env.NODE_ENV === "production" && (!process.env.JWT_SECRET || !process.env.MONGO_URI)) {
+    console.error("FATAL: JWT_SECRET and MONGO_URI must be set in production.");
+    process.exit(1);
+  }
+
   mongoose
     .connect(process.env.MONGO_URI || "mongodb://localhost:27017/resume-builder")
     .then(async () => {
       console.log("MongoDB Connected");
-      try {
-        const User = require("./models/User");
-        const bcrypt = require("bcryptjs");
-        const existingDemo = await User.findOne({ email: "alex@example.com" });
-        if (!existingDemo) {
-          const hashedPassword = await bcrypt.hash("password123", 10);
-          await User.create({
-            name: "Alex Rivera",
-            email: "alex@example.com",
-            password: hashedPassword
-          });
-          console.log("Demo user alex@example.com seeded successfully");
+      if (process.env.NODE_ENV !== "production" && process.env.ALLOW_DEMO_SEED !== "false") {
+        try {
+          const User = require("./models/User");
+          const bcrypt = require("bcryptjs");
+          const existingDemo = await User.findOne({ email: "alex@example.com" });
+          if (!existingDemo) {
+            const hashedPassword = await bcrypt.hash("password123", 10);
+            await User.create({
+              name: "Alex Rivera",
+              email: "alex@example.com",
+              password: hashedPassword
+            });
+            console.log("Demo user alex@example.com seeded successfully");
+          }
+        } catch (e) {
+          console.log("Demo seed notice:", e.message);
         }
-      } catch (e) {
-        console.log("Demo seed notice:", e.message);
       }
     })
     .catch(err => console.log(err));

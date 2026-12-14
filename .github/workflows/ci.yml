@@ -1,0 +1,29 @@
+name: ResumeCraft CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Install & test backend security suite
+        working-directory: backend
+        run: |
+          npm ci
+          npm run test:security
+
+      - name: Install, lint & build frontend
+        working-directory: frontend
+        run: |
+          npm ci
+          npm run lint
+          npm run build
