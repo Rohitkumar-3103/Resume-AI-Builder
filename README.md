@@ -139,7 +139,7 @@ ResumeCraft (Resume AI Builder)
     │   └── resumecraft-icon.svg # Always-visible light-backed SVG favicon
     └── src/
         ├── pages/
-        │   ├── Dashboard.jsx        # Command Center with Career Gauge & Module Showcase
+        │   ├── Dashboard.jsx        # Command Center with Career Gauge, Live ATS Laser Scanner & Module Showcase
         │   ├── ATSBeater.jsx        # ATS Keyword Matcher & Before/After comparison
         │   ├── ResumeParser.jsx     # PDF/DOCX Upload, Processing Hub & 10-Parameter Report
         │   ├── CoverTemplates.jsx   # Academic CoverCraft 3-column template showcase
@@ -161,10 +161,14 @@ ResumeCraft (Resume AI Builder)
         │   ├── SkillVisualizations.jsx  # SVG Match Donut Gauge & Category Coverage Bars
         │   └── HowItWorksSection.jsx    # Visual user journey walkthrough
         ├── utils/
+        │   ├── coverTemplates.js        # Academic CoverCraft template presets & defaults
         │   ├── skillGapEngine.js        # Deterministic skill extraction, gap scoring & history store
         │   └── wordExport.js            # Word (.docx) export helper
         └── services/
-            └── api.js                   # Axios client wrappers with JWT interceptors
+            └── api.js                   # Axios client wrappers (VITE_API_URL + JWT interceptors)
+├── .github/workflows/ci.yml             # GitHub Actions CI (security tests, lint, Vite build)
+├── render.yaml                          # Render backend deployment blueprint
+└── frontend/vercel.json                 # Vercel SPA rewrite configuration
 ```
 
 ---

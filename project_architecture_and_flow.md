@@ -35,9 +35,9 @@ ResumeCraft (Resume AI Builder)/
 │   ├── utils/
 │   │   ├── ipv4Fetch.js        # Robust network fetch utility with DNS IPv4 resolution
 │   │   └── resumeScorer.js     # Deterministic & Explainable 10-Parameter Scoring Engine
-│   ├── test/                   # Automated API test suites (ai, backend, detection, upload)
-│   ├── .env                    # PORT, MONGO_URI, JWT_SECRET, GEMINI_API_KEY
-│   ├── server.js               # Main Express entry point (Port 5001)
+│   ├── test/                   # Automated suites (security.test.js, functional.test.js, ai, upload)
+│   ├── .env                    # PORT, MONGO_URI, JWT_SECRET, GEMINI_API_KEY, CORS_ORIGINS
+│   ├── server.js               # Main Express entry point (Port 5001, /health, CORS, rate-limited AI)
 │   └── package.json            # @google/generative-ai, pdf-parse, mammoth, bcryptjs, jsonwebtoken, multer
 │
 ├── images/
@@ -63,7 +63,7 @@ ResumeCraft (Resume AI Builder)/
     │   │   ├── SkillVisualizations.jsx  # SVG Match Donut Gauge & Category Coverage Bars
     │   │   └── HowItWorksSection.jsx    # Visual user journey walkthrough
     │   ├── pages/
-    │   │   ├── Dashboard.jsx       # Command Center: Career Readiness gauge, 3 AI module cards, and document workspace
+    │   │   ├── Dashboard.jsx       # Command Center: Career Readiness gauge, Live ATS Laser Scanner & workspace
     │   │   ├── ATSBeater.jsx       # ATS Keyword Matcher, Semantic Scorer & Before/After comparison
     │   │   ├── ResumeParser.jsx    # Drag-and-drop PDF/DOCX uploader, Processing Hub & 10-Parameter Report
     │   │   ├── CoverTemplates.jsx  # Academic CoverCraft 3-column template showcase gallery
@@ -75,6 +75,7 @@ ResumeCraft (Resume AI Builder)/
     │   ├── services/
     │   │   └── api.js              # Axios client wrappers with automatic JWT Authorization header
     │   ├── utils/
+    │   │   ├── coverTemplates.js   # Academic CoverCraft template presets & defaults
     │   │   ├── skillGapEngine.js   # Deterministic skill gap analyzer, presets & localStorage history
     │   │   └── wordExport.js       # Word (.docx) export generator
     │   ├── App.css
