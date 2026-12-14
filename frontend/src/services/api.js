@@ -123,4 +123,4 @@ export const getInterviewPrep = async (payload) => {
   return response.data;
 };
 
-export default API;
+export default API;
