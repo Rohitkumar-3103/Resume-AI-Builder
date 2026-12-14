@@ -36,6 +36,7 @@ const resumeSchema = new mongoose.Schema(
         role: { type: String, default: "" },
         startDate: { type: String, default: "" },
         endDate: { type: String, default: "" },
+        certificateLink: { type: String, default: "" },
         description: { type: String, default: "" }
       }
     ],

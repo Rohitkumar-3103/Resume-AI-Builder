@@ -141,7 +141,23 @@ const ResumePreview = ({ resumeData, mode = "resume" }) => {
               <div className="exp-header">
                 <div>
                   <h4 className="exp-role">{exp.role || "Role"}</h4>
-                  <span className="exp-company">{exp.company || "Company"}</span>
+                  <span className="exp-company">
+                    {exp.company || "Company"}
+                    {exp.certificateLink && exp.certificateLink.trim() && (
+                      <>
+                        {" · "}
+                        <a
+                          href={exp.certificateLink.startsWith("http") ? exp.certificateLink : `https://${exp.certificateLink}`}
+                          target="_blank"
+                          rel="noreferrer"
+                          className="exp-cert-link"
+                          style={{ color: "inherit", textDecoration: "underline" }}
+                        >
+                          Certificate ↗
+                        </a>
+                      </>
+                    )}
+                  </span>
                 </div>
                 <span className="exp-dates">
                   {exp.startDate} – {exp.endDate}

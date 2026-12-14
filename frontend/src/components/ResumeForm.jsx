@@ -595,6 +595,16 @@ const ResumeForm = ({ resumeData, setResumeData, onOpenAIDetector }) => {
                       </div>
 
                       <div className="form-group">
+                        <label>Certificate Link (Optional)</label>
+                        <input
+                          type="url"
+                          value={exp.certificateLink || ""}
+                          onChange={(e) => handleArrayChange("experience", idx, "certificateLink", e.target.value)}
+                          placeholder="https://..."
+                        />
+                      </div>
+
+                      <div className="form-group">
                         <div className="flex justify-between items-center" style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "0.5rem", flexWrap: "wrap", gap: "0.5rem" }}>
                           <label style={{ marginBottom: 0 }}>Description / Core Responsibilities</label>
                           <div style={{ display: "flex", gap: "0.5rem", alignItems: "center" }}>
