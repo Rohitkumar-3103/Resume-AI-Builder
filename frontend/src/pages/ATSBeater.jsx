@@ -215,7 +215,7 @@ const ATSBeater = () => {
                   <select
                     id="resume-select"
                     value={selectedResumeId}
-                    onChange={(e) => handleSelectResume(e.target.value)}
+                    onChange={(e) => handleSelectResume(e.target.value, resumes)}
                   >
                     {resumes.map((r) => (
                       <option key={r._id} value={r._id}>

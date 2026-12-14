@@ -123,7 +123,7 @@ const InterviewCoach = () => {
               {resumes.length > 0 ? (
                 <select
                   value={selectedResumeId}
-                  onChange={(e) => handleSelectResume(e.target.value)}
+                  onChange={(e) => handleSelectResume(e.target.value, resumes)}
                   className="coach-select"
                 >
                   {resumes.map((r) => (
