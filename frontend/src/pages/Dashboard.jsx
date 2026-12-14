@@ -195,7 +195,31 @@ const Dashboard = () => {
             </div>
           </div>
 
-          <div className="dash-scan-stage" aria-hidden="true">
+          <div
+            className="dash-scan-stage"
+            aria-hidden="true"
+            onMouseMove={(e) => {
+              const rect = e.currentTarget.getBoundingClientRect();
+              const x = (e.clientX - rect.left) / rect.width;
+              const y = (e.clientY - rect.top) / rect.height;
+              const rx = ((0.5 - y) * 14).toFixed(2);
+              const ry = ((x - 0.5) * 16).toFixed(2);
+              const sheet = e.currentTarget.querySelector(".dash-scan-sheet");
+              if (sheet) {
+                sheet.style.setProperty("--scan-rx", `${rx}deg`);
+                sheet.style.setProperty("--scan-ry", `${ry}deg`);
+                sheet.style.setProperty("--scan-mx", `${(x * 100).toFixed(1)}%`);
+                sheet.style.setProperty("--scan-my", `${(y * 100).toFixed(1)}%`);
+              }
+            }}
+            onMouseLeave={(e) => {
+              const sheet = e.currentTarget.querySelector(".dash-scan-sheet");
+              if (sheet) {
+                sheet.style.setProperty("--scan-rx", "0deg");
+                sheet.style.setProperty("--scan-ry", "0deg");
+              }
+            }}
+          >
             <div className="dash-scan-sheet">
               <div className="dash-scan-laser" />
               <div className="scan-sheet-header">

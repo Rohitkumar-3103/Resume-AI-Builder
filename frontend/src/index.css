@@ -11939,12 +11939,17 @@ body.light-theme .skillsync-select {
   justify-content: center;
   align-items: center;
   padding: 0.75rem 0;
+  perspective: 1000px;
 }
 
 .dash-scan-sheet {
   position: relative;
   width: 100%;
   max-width: 390px;
+  --scan-rx: 0deg;
+  --scan-ry: 0deg;
+  --scan-mx: 50%;
+  --scan-my: 50%;
   background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
   color: #1e293b;
   border-radius: 16px;
@@ -11957,15 +11962,34 @@ body.light-theme .skillsync-select {
   overflow: hidden;
   font-family: Georgia, 'Times New Roman', serif;
   animation: floatScanSheet 5.5s ease-in-out infinite;
-  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.4s ease;
+  transition: transform 0.22s ease-out, box-shadow 0.35s ease;
+  will-change: transform;
 }
 
-.dash-scan-sheet:hover {
+.dash-scan-sheet::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    220px circle at var(--scan-mx) var(--scan-my),
+    rgba(16, 185, 129, 0.14),
+    transparent 70%
+  );
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s ease;
+}
+
+.dash-scan-stage:hover .dash-scan-sheet {
   animation-play-state: paused;
-  transform: rotate(0deg) translateY(-5px) scale(1.015);
+  transform: rotateX(var(--scan-rx)) rotateY(var(--scan-ry)) translateY(-5px) scale(1.02);
   box-shadow:
-    0 32px 64px -14px rgba(15, 23, 42, 0.34),
-    0 0 54px rgba(16, 185, 129, 0.26);
+    0 34px 66px -14px rgba(15, 23, 42, 0.34),
+    0 0 56px rgba(16, 185, 129, 0.28);
+}
+
+.dash-scan-stage:hover .dash-scan-sheet::after {
+  opacity: 1;
 }
 
 @keyframes floatScanSheet {
