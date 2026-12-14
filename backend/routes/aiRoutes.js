@@ -915,5 +915,126 @@ Return strictly valid JSON (no markdown backticks):
   }
 });
 
+const resumeDataToText = (data = {}) => {
+  const parts = [];
+  const p = data.personalInfo || {};
+  if (p.fullName || p.jobTitle || p.email) {
+    parts.push(`${p.fullName || ""} | ${p.jobTitle || ""} | ${p.email || ""} | ${p.phone || ""}`);
+  }
+  if (data.summary?.trim()) parts.push(`Summary:\n${data.summary.trim()}`);
+  if (Array.isArray(data.skills) && data.skills.length) {
+    parts.push(`Skills: ${data.skills.join(", ")}`);
+  }
+  if (Array.isArray(data.experience) && data.experience.length) {
+    const exp = data.experience
+      .filter((e) => e.company || e.role || e.description)
+      .map((e) => `${e.role || ""} at ${e.company || ""} (${e.startDate || ""} - ${e.endDate || ""})\n${e.description || ""}`)
+      .join("\n\n");
+    if (exp) parts.push(`Experience:\n${exp}`);
+  }
+  if (Array.isArray(data.projects) && data.projects.length) {
+    const proj = data.projects
+      .filter((pr) => pr.title || pr.description)
+      .map((pr) => `${pr.title || ""} (${pr.technologies || ""}) ${pr.link || ""}\n${pr.description || ""}`)
+      .join("\n\n");
+    if (proj) parts.push(`Projects:\n${proj}`);
+  }
+  if (Array.isArray(data.education) && data.education.length) {
+    const edu = data.education
+      .filter((ed) => ed.school || ed.degree)
+      .map((ed) => `${ed.degree || ""} - ${ed.school || ""} (${ed.startDate || ""} - ${ed.endDate || ""})`)
+      .join("\n");
+    if (edu) parts.push(`Education:\n${edu}`);
+  }
+  return parts.join("\n\n").trim();
+};
+
+// 10. In-Editor 10-Parameter Resume Analysis & Re-Scoring
+router.post("/analyze-resume", auth, async (req, res) => {
+  const { resumeData } = req.body;
+  if (!resumeData || typeof resumeData !== "object") {
+    return res.status(400).json({ message: "Resume data is required for analysis." });
+  }
+
+  const extractedText = resumeDataToText(resumeData);
+  if (extractedText.length < 20) {
+    return res.status(400).json({ message: "Please add more resume content (summary, skills, or experience) before scoring." });
+  }
+
+  try {
+    let aiAnalysis = null;
+
+    if (model) {
+      try {
+        const prompt = `You are an expert ATS Resume Evaluator. Analyze this resume and return strictly valid JSON (no markdown backticks) matching this exact schema:
+{
+  "overallScore": <integer 0-100>,
+  "readinessStatus": "<'Interview Ready'|'Needs Polish'|'Needs Revision'>",
+  "strength": "<one punchy, specific strength observed in this resume>",
+  "topFix": "<one highest-priority actionable fix to increase score>",
+  "aiSummary": "<1-2 sentence executive AI summary evaluating candidate level and biggest opportunity>",
+  "metrics": {
+    "projects": <integer 0-100>,
+    "impact": <integer 0-100>,
+    "technicalSkills": <integer 0-100>,
+    "atsFormatting": <integer 0-100>,
+    "brevity": <integer 0-100>
+  },
+  "parameters": [
+    { "id": "projects", "name": "Projects", "score": <0-100>, "status": "<'Good'|'Needs Work'|'Excellent'>", "feedback": "<specific feedback>" },
+    { "id": "tech-skills", "name": "Technical Skills", "score": <0-100>, "status": "<'Good'|'Needs Work'|'Excellent'>", "feedback": "<specific feedback>" },
+    { "id": "education", "name": "Education", "score": <0-100>, "status": "<'Good'|'Needs Work'|'Excellent'>", "feedback": "<specific feedback>" },
+    { "id": "experience", "name": "Experience & Internships", "score": <0-100>, "status": "<'Good'|'Needs Work'|'Excellent'>", "feedback": "<specific feedback>" },
+    { "id": "achievements", "name": "Achievements & Certifications", "score": <0-100>, "status": "<'Good'|'Needs Work'|'Excellent'>", "feedback": "<specific feedback>" },
+    { "id": "impact", "name": "Impact & Quantification", "score": <0-100>, "status": "<'Good'|'Needs Work'|'Excellent'>", "feedback": "<specific feedback>" },
+    { "id": "brevity", "name": "Brevity & Concision", "score": <0-100>, "status": "<'Good'|'Needs Work'|'Excellent'>", "feedback": "<specific feedback>" },
+    { "id": "style", "name": "Style & Consistency", "score": <0-100>, "status": "<'Good'|'Needs Work'|'Excellent'>", "feedback": "<specific feedback>" },
+    { "id": "ats", "name": "ATS & Formatting", "score": <0-100>, "status": "<'Good'|'Needs Work'|'Excellent'>", "feedback": "<specific feedback>" },
+    { "id": "language", "name": "Language & Spelling", "score": <0-100>, "status": "<'Good'|'Needs Work'|'Excellent'>", "feedback": "<specific feedback>" }
+  ]
+}
+
+Resume Content:
+"""
+${extractedText.substring(0, 10000)}
+"""`;
+
+        const result = await generateWithFallback(prompt);
+        const response = await result.response;
+        const parsed = JSON.parse(cleanJsonOutput(response.text()));
+        if (parsed?.overallScore) {
+          aiAnalysis = parsed;
+        }
+      } catch (geminiErr) {
+        console.warn("In-editor Gemini analysis fallback triggered:", geminiErr.message);
+      }
+    }
+
+    const deterministic = calculateExplainableScore(extractedText, resumeData);
+    const analysis = {
+      overallScore: aiAnalysis?.overallScore || deterministic.overallScore,
+      readinessStatus: aiAnalysis?.readinessStatus || deterministic.readinessStatus,
+      strength: aiAnalysis?.strength || deterministic.strength,
+      topFix: aiAnalysis?.topFix || deterministic.topFix,
+      aiSummary: aiAnalysis?.aiSummary || deterministic.aiSummary,
+      metrics: {
+        projects: aiAnalysis?.metrics?.projects || deterministic.metrics.projects,
+        impact: aiAnalysis?.metrics?.impact || deterministic.metrics.impact,
+        technicalSkills: aiAnalysis?.metrics?.technicalSkills || deterministic.metrics.technicalSkills,
+        atsFormatting: aiAnalysis?.metrics?.atsFormatting || deterministic.metrics.atsFormatting,
+        brevity: aiAnalysis?.metrics?.brevity || deterministic.metrics.brevity
+      },
+      parameters: (Array.isArray(aiAnalysis?.parameters) && aiAnalysis.parameters.length === 10)
+        ? aiAnalysis.parameters
+        : deterministic.parameters
+    };
+
+    res.json({ success: true, analysis });
+  } catch (error) {
+    console.error("In-Editor Resume Analysis Error:", error);
+    res.status(500).json({ message: formatAiError(error) });
+  }
+});
+
 module.exports = router;
 

@@ -117,6 +117,12 @@ export const scoreResume = async (payload) => {
   return response.data;
 };
 
+// In-Editor 10-Parameter Resume Analysis
+export const analyzeResumeData = async (resumeData) => {
+  const response = await API.post("/ai/analyze-resume", { resumeData });
+  return response.data;
+};
+
 // AI Interview Coach
 export const getInterviewPrep = async (payload) => {
   const response = await API.post("/ai/interview-prep", payload);

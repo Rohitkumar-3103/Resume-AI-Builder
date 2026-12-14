@@ -1,9 +1,10 @@
 import { useEffect, useState } from "react";
 import { useParams, useNavigate, Link } from "react-router-dom";
-import { getResume, createResume, updateResume } from "../services/api";
+import { getResume, createResume, updateResume, analyzeResumeData } from "../services/api";
 import ResumeForm from "../components/ResumeForm";
 import ResumePreview from "../components/ResumePreview";
 import AIDetectorModal from "../components/AIDetectorModal";
+import ResumeAnalysisSection from "../components/ResumeAnalysisSection";
 import html2pdf from "html2pdf.js";
 import { downloadAsWord } from "../utils/wordExport";
 
@@ -59,6 +60,26 @@ const Editor = () => {
     jobTitle: "",
     onApply: null
   });
+
+  // In-Editor 10-Parameter Re-Score Modal State
+  const [analysisModalOpen, setAnalysisModalOpen] = useState(false);
+  const [analysisLoading, setAnalysisLoading] = useState(false);
+  const [editorAnalysis, setEditorAnalysis] = useState(null);
+  const [analysisError, setAnalysisError] = useState("");
+
+  const handleAnalyzeResume = async () => {
+    setAnalysisModalOpen(true);
+    setAnalysisLoading(true);
+    setAnalysisError("");
+    try {
+      const res = await analyzeResumeData(resumeData);
+      setEditorAnalysis(res.analysis);
+    } catch (err) {
+      setAnalysisError(err.response?.data?.message || "Failed to analyze resume. Please add more details and try again.");
+    } finally {
+      setAnalysisLoading(false);
+    }
+  };
 
   const handleOpenAIDetector = (config) => {
     setAiModalConfig(config);
@@ -279,6 +300,13 @@ const Editor = () => {
             📥 Import PDF/DOCX
           </Link>
           <button 
+            onClick={handleAnalyzeResume} 
+            className="topbar-tool-pill ats"
+            title="Re-score your current edited resume across all 10 parameters"
+          >
+            📊 Re-Score Resume
+          </button>
+          <button 
             onClick={handleScanFullResume} 
             className="topbar-ai-audit-pill"
             title="Scan entire resume for AI-generated text, burstiness, and ATS clichés"
@@ -414,6 +442,84 @@ const Editor = () => {
         jobTitle={aiModalConfig.jobTitle}
         onApplyHumanized={aiModalConfig.onApply}
       />
+
+      {/* In-Editor 10-Parameter Resume Analysis Modal */}
+      {analysisModalOpen && (
+        <div
+          style={{
+            position: "fixed",
+            inset: 0,
+            background: "rgba(15, 23, 42, 0.65)",
+            backdropFilter: "blur(6px)",
+            zIndex: 1200,
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "center",
+            padding: "1.25rem"
+          }}
+          onClick={() => setAnalysisModalOpen(false)}
+        >
+          <div
+            style={{
+              background: "var(--bg-page)",
+              border: "1px solid var(--border)",
+              borderRadius: "20px",
+              width: "100%",
+              maxWidth: "1120px",
+              maxHeight: "90vh",
+              overflowY: "auto",
+              padding: "1.5rem",
+              boxShadow: "0 28px 64px -16px rgba(0, 0, 0, 0.45)"
+            }}
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "1rem", gap: "1rem", flexWrap: "wrap" }}>
+              <div>
+                <h3 style={{ margin: 0, fontSize: "1.15rem", fontWeight: 700, color: "var(--text)" }}>
+                  10-Parameter Live Resume Re-Score
+                </h3>
+                <p style={{ margin: "0.2rem 0 0", fontSize: "0.85rem", color: "var(--text-muted)" }}>
+                  Scored directly from your current editor content — no PDF re-upload required.
+                </p>
+              </div>
+              <div style={{ display: "flex", gap: "0.65rem", alignItems: "center" }}>
+                <button
+                  onClick={handleAnalyzeResume}
+                  disabled={analysisLoading}
+                  className="topbar-save-btn"
+                >
+                  {analysisLoading ? "Scoring..." : "🔄 Re-Score Again"}
+                </button>
+                <button
+                  onClick={() => setAnalysisModalOpen(false)}
+                  className="topbar-word-btn"
+                >
+                  ✕ Close
+                </button>
+              </div>
+            </div>
+
+            {analysisLoading && (
+              <div style={{ padding: "3rem 1rem", textAlign: "center", color: "var(--text-muted)" }}>
+                Analyzing your edited resume across 10 parameters...
+              </div>
+            )}
+
+            {!analysisLoading && analysisError && (
+              <div style={{ padding: "1.25rem", borderRadius: "12px", background: "rgba(239, 68, 68, 0.1)", color: "#ef4444", fontWeight: 500 }}>
+                {analysisError}
+              </div>
+            )}
+
+            {!analysisLoading && !analysisError && editorAnalysis && (
+              <ResumeAnalysisSection
+                analysis={editorAnalysis}
+                isLive={true}
+              />
+            )}
+          </div>
+        </div>
+      )}
     </div>
   );
 };
