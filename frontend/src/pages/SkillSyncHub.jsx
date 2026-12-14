@@ -102,15 +102,15 @@ export default function SkillSyncHub() {
 
   return (
     <div className="skillsync-page">
-      <div className="skillsync-header">
-        <div>
-          <span className="skillsync-eyebrow">SkillSync AI Integration</span>
-          <h1>Skill Gap Analyzer & Career Insights</h1>
-          <p>
-            Compare your resume against any target role, visualize skill gaps, get targeted course
-            &amp; project recommendations, and track your analysis history.
-          </p>
+      <div className="parser-hero">
+        <div className="parser-hero-badge">
+          <span>⚡</span> SkillSync AI · Skill Gap &amp; Career Insights
         </div>
+        <h1>Skill Gap Analyzer &amp; Career Insights</h1>
+        <p style={{ color: "var(--text-muted)", maxWidth: "680px", margin: "0.5rem auto 0" }}>
+          Compare your resume against any target role, visualize skill gaps, get targeted course
+          &amp; project recommendations, and track your analysis history.
+        </p>
       </div>
 
       {/* Sub-navigation Tabs */}
