@@ -206,16 +206,31 @@ const Dashboard = () => {
           }}
         >
           <div className="dash-scanner-copy">
-            <span className="section-kicker">LIVE ATS SCANNER</span>
-            <h2>See How Recruiters &amp; ATS Systems Scan Your Resume</h2>
-            <div className="dash-scanner-actions" style={{ marginTop: "1.25rem" }}>
-              <Link to="/resume-parser" className="skillsync-primary-btn" style={{ textDecoration: "none" }}>
-                Scan My Resume ➔
-              </Link>
-              <Link to="/skill-gap" className="skillsync-link-btn secondary" style={{ padding: "0.75rem 1.2rem", fontSize: "0.9rem" }}>
-                Check Skill Gaps
-              </Link>
+            <span className="dash-hero-kicker">AI-POWERED CAREER READINESS</span>
+            <h2 className="dash-hero-title">
+              See Your Resume
+              <span>The Way Recruiters Do</span>
+            </h2>
+            <div className="dash-hero-steps">UPLOAD IT · SCORE IT · FIX IT</div>
+            <p className="dash-hero-desc">
+              See exactly what hiring managers see with ResumeCraft, then optimize your resume with AI-powered ATS scoring and skill-gap insights.
+            </p>
+            <div className="dash-scanner-actions">
+              <div className="dash-action-card">
+                <span className="dash-action-kicker">RESUME ANALYSIS</span>
+                <h3>Upload Your Resume</h3>
+                <Link to="/resume-parser" className="dash-emerald-pill">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                    <polyline points="17 8 12 3 7 8" />
+                    <line x1="12" y1="3" x2="12" y2="15" />
+                  </svg>
+                  <span>Upload Resume</span>
+                  <span aria-hidden="true">→</span>
+                </Link>
+              </div>
             </div>
+            <div className="dash-hero-footnote">Analyze Faster · Prepare Smarter · Start for free</div>
           </div>
 
           <div className="dash-scan-stage" aria-hidden="true">
