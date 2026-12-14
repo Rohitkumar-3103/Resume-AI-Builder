@@ -11962,11 +11962,11 @@ body.light-theme .skillsync-select {
 }
 
 .dash-action-card {
+  flex: 1 1 220px;
   background: var(--bg-card);
   border: 1px solid var(--border);
   border-radius: 16px;
-  padding: 1.15rem 1.35rem;
-  min-width: 260px;
+  padding: 1.1rem 1.25rem;
   box-shadow: 0 10px 28px -12px rgba(15, 23, 42, 0.1);
 }
 
@@ -12008,6 +12008,30 @@ body.light-theme .skillsync-select {
   background: #0a664f;
   transform: translateY(-1px);
   box-shadow: 0 12px 24px -8px rgba(13, 122, 95, 0.55);
+}
+
+.dash-outline-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  width: 100%;
+  padding: 0.78rem 1.4rem;
+  border-radius: 999px;
+  background: var(--bg-card);
+  color: var(--text);
+  border: 1px solid var(--border);
+  font-size: 0.92rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.dash-outline-pill:hover {
+  border-color: #0d7a5f;
+  color: #0d7a5f;
+  transform: translateY(-1px);
+  box-shadow: 0 8px 18px -10px rgba(13, 122, 95, 0.25);
 }
 
 .dash-hero-footnote {

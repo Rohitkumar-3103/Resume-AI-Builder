@@ -212,9 +212,6 @@ const Dashboard = () => {
               <span>The Way Recruiters Do</span>
             </h2>
             <div className="dash-hero-steps">UPLOAD IT · SCORE IT · FIX IT</div>
-            <p className="dash-hero-desc">
-              See exactly what hiring managers see with ResumeCraft, then optimize your resume with AI-powered ATS scoring and skill-gap insights.
-            </p>
             <div className="dash-scanner-actions">
               <div className="dash-action-card">
                 <span className="dash-action-kicker">RESUME ANALYSIS</span>
@@ -229,8 +226,15 @@ const Dashboard = () => {
                   <span aria-hidden="true">→</span>
                 </Link>
               </div>
+              <div className="dash-action-card">
+                <span className="dash-action-kicker">SKILLSYNC AI</span>
+                <h3>Check Skill Gaps</h3>
+                <Link to="/skill-gap" className="dash-outline-pill">
+                  <span>Check Skill Gaps</span>
+                  <span aria-hidden="true">→</span>
+                </Link>
+              </div>
             </div>
-            <div className="dash-hero-footnote">Analyze Faster · Prepare Smarter · Start for free</div>
           </div>
 
           <div className="dash-scan-stage" aria-hidden="true">
