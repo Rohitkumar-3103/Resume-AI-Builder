@@ -185,11 +185,7 @@ const Dashboard = () => {
           <div className="dash-scanner-copy">
             <span className="section-kicker">LIVE ATS SCANNER</span>
             <h2>See How Recruiters &amp; ATS Systems Scan Your Resume</h2>
-            <p>
-              Upload any PDF or DOCX resume to watch our 10-parameter engine inspect your
-              education, quantified impact, technical skills, and formatting in seconds.
-            </p>
-            <div className="dash-scanner-actions">
+            <div className="dash-scanner-actions" style={{ marginTop: "1.25rem" }}>
               <Link to="/resume-parser" className="skillsync-primary-btn" style={{ textDecoration: "none" }}>
                 Scan My Resume ➔
               </Link>
@@ -204,7 +200,7 @@ const Dashboard = () => {
               <div className="dash-scan-laser" />
               <div className="scan-sheet-header">
                 <strong>ALEX MORGAN</strong>
-                <span>alex.morgan@example.com • +1 (555) 623-8248 • linkedin.com/in/alexmorgan • github.com/alexmorgan</span>
+                <span>alex.morgan@example.com • +1 (555) 623-8248 • github.com/alexmorgan</span>
                 <em>Software engineer focused on backend systems and developer tooling.</em>
               </div>
               <div className="scan-sheet-section">
