@@ -11940,6 +11940,7 @@ body.light-theme .skillsync-select {
   align-items: center;
   padding: 0.75rem 0;
   perspective: 1000px;
+  animation: floatScanSheet 5.5s ease-in-out infinite;
 }
 
 .dash-scan-sheet {
@@ -11961,14 +11962,13 @@ body.light-theme .skillsync-select {
     inset 0 1px 0 rgba(255, 255, 255, 0.9);
   overflow: hidden;
   font-family: Georgia, 'Times New Roman', serif;
-  animation: floatScanSheet 5.5s ease-in-out infinite;
-  transition: transform 0.24s ease-out, box-shadow 0.35s ease;
+  transform: translate3d(var(--scan-tx), var(--scan-ty), 0) rotateX(var(--scan-rx)) rotateY(var(--scan-ry));
+  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.4s ease;
   will-change: transform;
 }
 
 .dash-scanner-banner:hover .dash-scan-sheet {
-  animation-play-state: paused;
-  transform: translate3d(var(--scan-tx), var(--scan-ty), 0) rotateX(var(--scan-rx)) rotateY(var(--scan-ry));
+  transition: transform 0.16s ease-out, box-shadow 0.35s ease;
   box-shadow:
     0 34px 66px -14px rgba(15, 23, 42, 0.32),
     0 0 42px rgba(16, 185, 129, 0.18);
