@@ -180,6 +180,66 @@ const Dashboard = () => {
           </div>
         </div>
 
+        {/* Animated Laser Resume Scanner Showcase */}
+        <div className="dash-scanner-banner">
+          <div className="dash-scanner-copy">
+            <span className="section-kicker">LIVE ATS SCANNER</span>
+            <h2>See How Recruiters &amp; ATS Systems Scan Your Resume</h2>
+            <p>
+              Upload any PDF or DOCX resume to watch our 10-parameter engine inspect your
+              education, quantified impact, technical skills, and formatting in seconds.
+            </p>
+            <div className="dash-scanner-actions">
+              <Link to="/resume-parser" className="skillsync-primary-btn" style={{ textDecoration: "none" }}>
+                Scan My Resume ➔
+              </Link>
+              <Link to="/skill-gap" className="skillsync-link-btn secondary" style={{ padding: "0.75rem 1.2rem", fontSize: "0.9rem" }}>
+                Check Skill Gaps
+              </Link>
+            </div>
+          </div>
+
+          <div className="dash-scan-stage" aria-hidden="true">
+            <div className="dash-scan-sheet">
+              <div className="dash-scan-laser" />
+              <div className="scan-sheet-header">
+                <strong>ALEX MORGAN</strong>
+                <span>alex.morgan@example.com • +1 (555) 012-3456 • github.com/alexmorgan</span>
+                <em>Software engineer focused on backend systems and developer tooling.</em>
+              </div>
+              <div className="scan-sheet-section">
+                <div className="scan-sec-title">EDUCATION</div>
+                <div className="scan-sec-row">
+                  <strong>State Institute of Technology</strong>
+                  <span>2019 – 2023</span>
+                </div>
+                <div className="scan-sec-sub">B.Tech, Computer Science • CGPA 8.6/10</div>
+              </div>
+              <div className="scan-sheet-section">
+                <div className="scan-sec-title">PROFESSIONAL EXPERIENCE</div>
+                <div className="scan-sec-row">
+                  <strong>Software Engineer — Northwind Systems</strong>
+                  <span>Jul 2023 – Present</span>
+                </div>
+                <ul className="scan-sec-list">
+                  <li>Cut median API response time from 840ms to 210ms via read-through cache.</li>
+                  <li>Migrated 40+ services to a shared auth library, retiring 2,300 lines of code.</li>
+                  <li>Built on-call triage dashboard used by 6 teams, cutting ack time by 35%.</li>
+                </ul>
+              </div>
+              <div className="scan-sheet-section">
+                <div className="scan-sec-title">PROJECTS &amp; SKILLS</div>
+                <div className="scan-sec-sub">
+                  <strong>Ledger:</strong> Double-entry accounting engine (Go, PostgreSQL, gRPC) — 5,000 tx/sec
+                </div>
+                <div className="scan-sec-sub">
+                  <strong>Stack:</strong> Go, Python, TypeScript, React, Redis, Docker, Kubernetes, AWS
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
         {/* The Core AI Modules */}
         <div className="suite-section-header">
           <div className="section-title-wrap">
