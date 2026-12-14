@@ -204,7 +204,7 @@ const Dashboard = () => {
               <div className="dash-scan-laser" />
               <div className="scan-sheet-header">
                 <strong>ALEX MORGAN</strong>
-                <span>alex.morgan@example.com • +1 (555) 012-3456 • github.com/alexmorgan</span>
+                <span>alex.morgan@example.com • +1 (555) 623-8248 • linkedin.com/in/alexmorgan • github.com/alexmorgan</span>
                 <em>Software engineer focused on backend systems and developer tooling.</em>
               </div>
               <div className="scan-sheet-section">
@@ -213,28 +213,80 @@ const Dashboard = () => {
                   <strong>State Institute of Technology</strong>
                   <span>2019 – 2023</span>
                 </div>
-                <div className="scan-sec-sub">B.Tech, Computer Science • CGPA 8.6/10</div>
+                <div className="scan-sec-row scan-sec-italic">
+                  <span>B.Tech. Computer Science</span>
+                  <span>CGPA: 8.6/10</span>
+                </div>
               </div>
               <div className="scan-sheet-section">
                 <div className="scan-sec-title">PROFESSIONAL EXPERIENCE</div>
                 <div className="scan-sec-row">
-                  <strong>Software Engineer — Northwind Systems</strong>
+                  <strong>Software Engineer</strong>
                   <span>Jul 2023 – Present</span>
                 </div>
+                <div className="scan-sec-row scan-sec-italic">
+                  <span>Northwind Systems</span>
+                  <span>Bengaluru, India</span>
+                </div>
                 <ul className="scan-sec-list">
-                  <li>Cut median API response time from 840ms to 210ms via read-through cache.</li>
-                  <li>Migrated 40+ services to a shared auth library, retiring 2,300 lines of code.</li>
-                  <li>Built on-call triage dashboard used by 6 teams, cutting ack time by 35%.</li>
+                  <li>Architected an API rate-limiter throttling 50,000+ req/min, cutting 5xx errors by 72%.</li>
+                  <li>Migrated services to cloud-native setup, reducing 2,200 hours of downtime annually.</li>
+                  <li>Built real-time health dashboard handling 1M+ events/day, improving response time by 38%.</li>
+                </ul>
+                <div className="scan-sec-row" style={{ marginTop: "4px" }}>
+                  <strong>Software Engineering Intern</strong>
+                  <span>May 2022 – Aug 2022</span>
+                </div>
+                <div className="scan-sec-row scan-sec-italic">
+                  <span>Cloud Labs</span>
+                  <span>Remote</span>
+                </div>
+                <ul className="scan-sec-list">
+                  <li>Shipped batch import tool processing 1.2M customer records with automatic retry.</li>
+                  <li>Added integration tests covering billing flow, raising branch coverage from 62% to 89%.</li>
                 </ul>
               </div>
               <div className="scan-sheet-section">
-                <div className="scan-sec-title">PROJECTS &amp; SKILLS</div>
-                <div className="scan-sec-sub">
-                  <strong>Ledger:</strong> Double-entry accounting engine (Go, PostgreSQL, gRPC) — 5,000 tx/sec
+                <div className="scan-sec-title">PROJECTS</div>
+                <div className="scan-sec-row">
+                  <strong>Ledger+ • github.com/alexmorgan/ledger</strong>
+                  <em>Go, PostgreSQL, gRPC</em>
                 </div>
-                <div className="scan-sec-sub">
-                  <strong>Stack:</strong> Go, Python, TypeScript, React, Redis, Docker, Kubernetes, AWS
+                <ul className="scan-sec-list">
+                  <li>Built secure accounting engine handling 5,000 transactions/sec with serializable isolation.</li>
+                </ul>
+                <div className="scan-sec-row" style={{ marginTop: "3px" }}>
+                  <strong>Pagefold • github.com/alexmorgan/pagefold</strong>
+                  <em>TypeScript, Next.js, SQLite</em>
                 </div>
+                <ul className="scan-sec-list">
+                  <li>Offline-first reading app with conflict-free sync and growing first-month installs.</li>
+                </ul>
+              </div>
+              <div className="scan-sheet-section">
+                <div className="scan-sec-title">SKILLS</div>
+                <div className="scan-sec-sub"><strong>Languages:</strong> Go, Python, TypeScript, SQL</div>
+                <div className="scan-sec-sub"><strong>Infrastructure:</strong> PostgreSQL, Redis, Docker, Kubernetes, AWS</div>
+                <div className="scan-sec-sub"><strong>Practices:</strong> Distributed systems, CI/CD, Observability</div>
+              </div>
+              <div className="scan-sheet-section">
+                <div className="scan-sec-title">ACHIEVEMENTS</div>
+                <ul className="scan-sec-list">
+                  <li>Winner, Northwind Internal Hackathon 2024 (127 participants).</li>
+                  <li>Finalist, Regional CodeFest 2024 — &ldquo;Caching without cache invalidation bugs&rdquo;.</li>
+                </ul>
+              </div>
+              <div className="scan-sheet-section">
+                <div className="scan-sec-title">CERTIFICATIONS</div>
+                <ul className="scan-sec-list">
+                  <li>AWS Certified Solutions Architect – Associate (2024)</li>
+                </ul>
+              </div>
+              <div className="scan-sheet-section" style={{ marginBottom: 0 }}>
+                <div className="scan-sec-title">LEADERSHIP</div>
+                <ul className="scan-sec-list">
+                  <li>Mentored 4 interns through the 2024 summer programme; all 4 received return offers.</li>
+                </ul>
               </div>
             </div>
           </div>
