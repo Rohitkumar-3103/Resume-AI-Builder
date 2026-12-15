@@ -216,8 +216,8 @@ body.light-theme .navbar.navbar-scrolled {
   gap: 0.85rem;
   text-decoration: none;
   flex-shrink: 0;
+  margin-left: 0.65rem;
   cursor: pointer;
-  flex-shrink: 0;
   z-index: 2;
 }
 
@@ -11535,13 +11535,17 @@ body.dark-theme .skillsync-field-col {
 .skillsync-input,
 .skillsync-textarea {
   width: 100%;
+  flex: 1;
+  min-height: 220px;
   background: var(--input-bg);
   border: 1px solid var(--input-border);
   color: var(--text-main);
   border-radius: 10px;
-  padding: 0.65rem 0.85rem;
+  padding: 0.85rem 1rem;
   font-family: inherit;
   font-size: 0.92rem;
+  line-height: 1.55;
+  resize: vertical;
 }
 
 .skillsync-select {
