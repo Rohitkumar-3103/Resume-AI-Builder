@@ -114,7 +114,7 @@ ResumeCraft empowers job seekers and students to build recruiter-grade resumes, 
   - Floating animated sparkles around glowing gradient submit pill buttons.
   - Full Dark & Light theme overrides with Chrome `-webkit-autofill` background color preservation.
 
-### 10. 🧭 SkillSync AI — Skill Gap Analyzer, Recommendations & History
+### 11. 🧭 SkillSync AI — Skill Gap Analyzer, Recommendations & History
 - **Skill Gap & Visual Charts (`/skill-gap`)**: Load any saved resume or paste resume text & target job descriptions (or pick built-in role presets), categorize **Matched**, **Partial / Adjacent**, and **Missing** skills, and visualize readiness with an SVG match donut gauge and category coverage bars (`SkillVisualizations.jsx`).
 - **Course & Project Recommendations (`/recommendations`)**: Targeted learning resources, official documentation links, and portfolio project ideas tailored to close missing skill gaps.
 - **Analysis History (`/history`)**: Saved `localStorage` snapshots of past resume-vs-JD comparisons with one-click reopen and delete.
