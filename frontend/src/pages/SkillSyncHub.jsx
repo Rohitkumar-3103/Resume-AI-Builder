@@ -200,7 +200,10 @@ export default function SkillSyncHub() {
             </div>
           </div>
 
-          <div className="skillsync-actions-row">
+          <div className="skillsync-actions-row" style={{ marginTop: "1.15rem", paddingTop: "1rem", borderTop: "1px solid var(--border)", justifyContent: "space-between", alignItems: "center" }}>
+            <span style={{ fontSize: "0.85rem", color: "var(--text-muted)" }}>
+              ⚡ Compares your resume skills &amp; experience against the target role
+            </span>
             <button type="submit" className="skillsync-primary-btn">
               Analyze Skill Gap →
             </button>
