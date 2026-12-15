@@ -77,7 +77,7 @@ ResumeCraft empowers job seekers and students to build recruiter-grade resumes, 
 - **In-Editor 10-Parameter Live Re-Score**: Click **📊 Re-Score Resume** directly in the Live Editor toolbar (`POST /api/ai/analyze-resume`) to re-evaluate your edited resume across all 10 parameters without re-uploading a PDF.
 - Custom theme color picker and accent bubble presets.
 - Profile picture upload with local asset storage, plus **LinkedIn & GitHub** profile link fields.
-- Instant high-fidelity **PDF Export** (`html2pdf.js`) and **Word Export** (`.docx`).
+- Instant high-fidelity **PDF Export** (`html2pdf.js`) and genuine **OOXML Word Export** (`.docx` via `docx` with clickable certificate & project hyperlinks).
 
 ### 7. 🛡️ AI Content Detector & Authenticity Auditor
 - Scans full resumes, summaries, or individual work bullets for AI markers (perplexity, burstiness, robotic buzzwords).
@@ -165,7 +165,7 @@ ResumeCraft (Resume AI Builder)
         ├── utils/
         │   ├── coverTemplates.js        # Academic CoverCraft template presets & defaults
         │   ├── skillGapEngine.js        # Deterministic skill extraction, gap scoring & history store
-        │   └── wordExport.js            # Word (.docx) export helper
+        │   └── wordExport.js            # Genuine OOXML Word (.docx) generator via docx
         └── services/
             └── api.js                   # Axios client wrappers (VITE_API_URL + JWT interceptors)
 ├── .github/workflows/ci.yml             # GitHub Actions CI (security tests, lint, Vite build)

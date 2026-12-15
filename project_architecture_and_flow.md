@@ -77,7 +77,7 @@ ResumeCraft (Resume AI Builder)/
     │   ├── utils/
     │   │   ├── coverTemplates.js   # Academic CoverCraft template presets & defaults
     │   │   ├── skillGapEngine.js   # Deterministic skill gap analyzer, presets & localStorage history
-    │   │   └── wordExport.js       # Word (.docx) export generator
+    │   │   └── wordExport.js       # Genuine OOXML Word (.docx) generator via docx
     │   ├── App.css
     │   ├── App.jsx                 # React Router v7 route guarding, theme bindings & full route mapping
     │   ├── index.css               # Unified design system, light/dark themes, responsive grid & animations
