@@ -6398,13 +6398,15 @@ body.light-theme .trust-muted {
 }
 
 .ats-role-input, .coach-input {
+  width: 100%;
   background: var(--input-bg);
   border: 1px solid var(--border);
   color: var(--text-main);
-  padding: 0.6rem 0.85rem;
-  border-radius: 8px;
-  font-size: 0.9rem;
+  padding: 0.72rem 0.95rem;
+  border-radius: 10px;
+  font-size: 0.92rem;
   outline: none;
+  transition: border-color 0.2s ease;
 }
 
 .ats-role-input:focus, .coach-input:focus {
@@ -7433,30 +7435,63 @@ body.light-theme .trust-muted {
    AI INTERVIEW COACH
    ========================================================================== */
 .coach-setup-card {
-  background: var(--bg-surface);
+  background: var(--bg-card);
   border: 1px solid var(--border);
-  border-radius: 16px;
-  padding: 1.75rem;
+  border-radius: 18px;
+  padding: 1.5rem;
   margin-bottom: 2.5rem;
+  box-shadow: var(--shadow);
 }
 
 .setup-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 1.5rem;
-  margin-bottom: 1.5rem;
+  gap: 1.25rem;
+  margin-bottom: 1.25rem;
 }
 
 @media (max-width: 800px) {
   .setup-grid { grid-template-columns: 1fr; }
 }
 
+.setup-col {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  background: rgba(15, 23, 42, 0.02);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 1.1rem 1.2rem;
+}
+
+body.dark-theme .setup-col {
+  background: rgba(255, 255, 255, 0.025);
+}
+
 .setup-col label {
   display: block;
-  font-size: 0.85rem;
+  font-size: 0.86rem;
   font-weight: 700;
-  margin-bottom: 0.4rem;
+  margin-bottom: 0.25rem;
   color: var(--text-main);
+}
+
+.coach-select {
+  width: 100%;
+  background: var(--input-bg);
+  border: 1px solid var(--border);
+  color: var(--text-main);
+  padding: 0.72rem 0.95rem;
+  border-radius: 10px;
+  font-size: 0.92rem;
+  outline: none;
+}
+
+.coach-textarea {
+  flex: 1;
+  min-height: 190px;
+  line-height: 1.55;
+  resize: vertical;
 }
 
 .mini-text-area-wrap {
@@ -11532,7 +11567,17 @@ body.dark-theme .skillsync-field-col {
 }
 
 .skillsync-select,
-.skillsync-input,
+.skillsync-input {
+  width: 100%;
+  background: var(--input-bg);
+  border: 1px solid var(--input-border);
+  color: var(--text-main);
+  border-radius: 10px;
+  padding: 0.68rem 0.9rem;
+  font-family: inherit;
+  font-size: 0.92rem;
+}
+
 .skillsync-textarea {
   width: 100%;
   flex: 1;

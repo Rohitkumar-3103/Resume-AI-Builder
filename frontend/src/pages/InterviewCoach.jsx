@@ -102,13 +102,9 @@ const InterviewCoach = () => {
       {/* Hero Header */}
       <div className="coach-hero">
         <div className="coach-hero-badge">
-          <span>🎙️</span> AI Technical & Behavioral Interview Coach
+          <span>🎙️</span> AI Technical &amp; Behavioral Interview Coach
         </div>
-        <h1>Personalized Mock Interview Questions & Model Answers</h1>
-        <p>
-          Simulate an interview with a Principal Tech Recruiter. Gemini AI analyzes your background against the
-          target role to generate probing questions, recruiter rationale, and high-scoring STAR framework answers.
-        </p>
+        <h1>Personalized Mock Interview Questions &amp; Model Answers</h1>
       </div>
 
       <div className="coach-container">
@@ -141,9 +137,9 @@ const InterviewCoach = () => {
                 />
               )}
 
-              <div className="mini-text-area-wrap">
+              <div className="mini-text-area-wrap" style={{ flex: 1, display: "flex", flexDirection: "column" }}>
                 <textarea
-                  rows={4}
+                  rows={8}
                   placeholder="Resume summary or key highlights..."
                   value={resumeText}
                   onChange={(e) => setResumeText(e.target.value)}

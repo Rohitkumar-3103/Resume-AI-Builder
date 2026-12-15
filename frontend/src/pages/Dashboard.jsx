@@ -564,14 +564,6 @@ const Dashboard = () => {
                 <p>Create with live split-screen preview and AI assistance</p>
                 <span className="quick-card-sub">Start from scratch ➔</span>
               </Link>
-
-              {/* Quick Card: Upload PDF/Word */}
-              <Link to="/resume-parser" className="quick-action-card-glass upload-card">
-                <div className="quick-card-icon-wrap upload-icon">📤</div>
-                <h4>Upload & Parse File</h4>
-                <p>Import PDF, DOCX, or Word resume directly into the builder</p>
-                <span className="quick-card-sub">Auto-extract ➔</span>
-              </Link>
             </div>
           )}
         </div>
