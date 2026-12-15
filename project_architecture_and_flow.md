@@ -69,6 +69,7 @@ ResumeCraft (Resume AI Builder)/
     │   │   ├── CoverTemplates.jsx  # Academic CoverCraft 3-column template showcase gallery
     │   │   ├── CoverPageBuilder.jsx# Live Academic Cover Page Generator with solo/group & instant PDF export
     │   │   ├── SkillSyncHub.jsx    # SkillSync AI: Skill Gap & Charts, Recommendations & History (/skill-gap, /recommendations, /history)
+    │   │   ├── InterviewCoach.jsx  # AI Technical & Behavioral Mock Interview Coach (/interview-coach)
     │   │   ├── Editor.jsx          # Live split-screen visual editor (9 templates) with PDF/Word download
     │   │   ├── Login.jsx           # Cyberpunk auth sign-in with interactive character stage
     │   │   └── Register.jsx        # Cyberpunk auth sign-up with interactive character stage

@@ -90,7 +90,11 @@ ResumeCraft empowers job seekers and students to build recruiter-grade resumes, 
 - Quick search and filtering across saved resumes by all 9 template categories.
 - Color-coded action buttons for every document: **Match JD** (Emerald Green), **AI Audit** (Violet), and **Delete** (Coral Red).
 
-### 9. 🎭 Interactive Animated Character Stage & Cyberpunk Neon Auth System
+### 9. 🎤 AI Technical & Behavioral Interview Coach (`/interview-coach`)
+- Select any saved resume (or paste highlights), specify a target job title, optional tech focus, and interview focus mode (*Balanced Mix*, *Deep Technical & System Design*, *Behavioral & STAR Leadership*, or *Resume Scrutiny*).
+- Generates personalized mock interview questions with recruiter rationale and high-scoring **STAR framework** model answers via `POST /api/ai/interview-prep`.
+
+### 10. 🎭 Interactive Animated Character Stage & Cyberpunk Neon Auth System
 - **4 Expressive Characters (Purple, Pink, Yellow, Orange)**:
   - **Trigonometric Mouse Cursor Tracking**: Real-time pupil tracking across the screen using `Math.atan2`, paired with body tilts and Yellow's seesaw beak rotation.
   - **3-Tier Decoupled SVG Architecture**: Nested layers separate slide-up entrance animations, continuous organic breathing loops, and live cursor tilts so motions never conflict.
@@ -147,6 +151,7 @@ ResumeCraft (Resume AI Builder)
         │   ├── CoverTemplates.jsx   # Academic CoverCraft 3-column template showcase
         │   ├── CoverPageBuilder.jsx # Live Academic Cover Page Generator & PDF Exporter
         │   ├── SkillSyncHub.jsx     # SkillSync AI: Skill Gap & Charts, Recommendations & History
+        │   ├── InterviewCoach.jsx   # AI Technical & Behavioral Mock Interview Coach (/interview-coach)
         │   ├── Editor.jsx           # Live split-screen Resume Builder (9 Templates)
         │   ├── Login.jsx            # Authentication: Sign In with interactive stage
         │   └── Register.jsx         # Authentication: Sign Up with interactive stage
