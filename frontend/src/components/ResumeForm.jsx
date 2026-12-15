@@ -178,12 +178,12 @@ const ResumeForm = ({ resumeData, setResumeData, onOpenAIDetector }) => {
   const addArrayItem = (key, defaultObj) => {
     setResumeData({
       ...resumeData,
-      [key]: [...resumeData[key], defaultObj]
+      [key]: [...(resumeData[key] || []), defaultObj]
     });
   };
 
   const removeArrayItem = (key, index) => {
-    const updated = [...resumeData[key]];
+    const updated = [...(resumeData[key] || [])];
     updated.splice(index, 1);
     setResumeData({
       ...resumeData,
@@ -192,7 +192,7 @@ const ResumeForm = ({ resumeData, setResumeData, onOpenAIDetector }) => {
   };
 
   const handleArrayChange = (key, index, field, value) => {
-    const updated = [...resumeData[key]];
+    const updated = [...(resumeData[key] || [])];
     updated[index] = {
       ...updated[index],
       [field]: value
