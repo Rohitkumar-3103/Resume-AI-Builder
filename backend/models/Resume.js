@@ -40,6 +40,15 @@ const resumeSchema = new mongoose.Schema(
         description: { type: String, default: "" }
       }
     ],
+    certifications: [
+      {
+        title: { type: String, default: "" },
+        issuer: { type: String, default: "" },
+        date: { type: String, default: "" },
+        certificateLink: { type: String, default: "" },
+        description: { type: String, default: "" }
+      }
+    ],
     projects: [
       {
         title: { type: String, default: "" },

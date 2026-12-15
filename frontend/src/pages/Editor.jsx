@@ -25,6 +25,7 @@ const defaultResumeState = {
   summary: "",
   education: [],
   experience: [],
+  certifications: [],
   projects: [],
   skills: [],
   coverLetter: {
@@ -461,7 +462,7 @@ const Editor = () => {
         >
           <div
             style={{
-              background: "var(--bg-page)",
+              background: "var(--bg-card)",
               border: "1px solid var(--border)",
               borderRadius: "20px",
               width: "100%",
@@ -475,7 +476,7 @@ const Editor = () => {
           >
             <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "1rem", gap: "1rem", flexWrap: "wrap" }}>
               <div>
-                <h3 style={{ margin: 0, fontSize: "1.15rem", fontWeight: 700, color: "var(--text)" }}>
+                <h3 style={{ margin: 0, fontSize: "1.15rem", fontWeight: 700, color: "var(--text-main)" }}>
                   10-Parameter Live Resume Re-Score
                 </h3>
                 <p style={{ margin: "0.2rem 0 0", fontSize: "0.85rem", color: "var(--text-muted)" }}>

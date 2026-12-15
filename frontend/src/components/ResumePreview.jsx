@@ -12,7 +12,7 @@ const hexToRgb = (hex) => {
 };
 
 const ResumePreview = ({ resumeData, mode = "resume" }) => {
-  const { personalInfo, summary, education, experience, projects, skills, template, colorTheme, image } = resumeData;
+  const { personalInfo, summary, education, experience, certifications = [], projects, skills, template, colorTheme, image } = resumeData;
 
   const rgb = hexToRgb(colorTheme || "#aa3bff");
   const previewStyle = {
@@ -196,6 +196,45 @@ const ResumePreview = ({ resumeData, mode = "resume" }) => {
     );
   };
 
+  const renderCertificationsSection = () => {
+    if (!certifications || certifications.length === 0) return null;
+    return (
+      <div className="preview-section">
+        <h3 className="section-title">Training &amp; Certifications</h3>
+        <div className="education-list">
+          {certifications.map((cert, idx) => (
+            <div key={idx} className="education-item">
+              <div className="edu-header">
+                <div>
+                  <h4 className="edu-degree">{cert.title || "Training / Certification"}</h4>
+                  <span className="edu-school">
+                    {cert.issuer || "Organization"}
+                    {cert.certificateLink && cert.certificateLink.trim() && (
+                      <>
+                        {" · "}
+                        <a
+                          href={cert.certificateLink.startsWith("http") ? cert.certificateLink : `https://${cert.certificateLink}`}
+                          target="_blank"
+                          rel="noreferrer"
+                          className="exp-cert-link"
+                          style={{ color: "inherit", textDecoration: "underline" }}
+                        >
+                          Certificate ↗
+                        </a>
+                      </>
+                    )}
+                  </span>
+                </div>
+                {cert.date && <span className="edu-dates">{cert.date}</span>}
+              </div>
+              {cert.description && <p className="edu-description">{cert.description}</p>}
+            </div>
+          ))}
+        </div>
+      </div>
+    );
+  };
+
   const renderProjectsSection = () => {
     if (projects.length === 0) return null;
     return (
@@ -258,6 +297,7 @@ const ResumePreview = ({ resumeData, mode = "resume" }) => {
               {renderSummarySection()}
               {renderExperienceSection()}
               {renderEducationSection()}
+              {renderCertificationsSection()}
               {renderProjectsSection()}
               {renderSkillsSection(true)}
             </div>
@@ -286,6 +326,7 @@ const ResumePreview = ({ resumeData, mode = "resume" }) => {
               <div className="creative-side-col">
                 {renderSkillsSection(true)}
                 {renderEducationSection()}
+              {renderCertificationsSection()}
               </div>
             </div>
           </div>
@@ -347,6 +388,7 @@ const ResumePreview = ({ resumeData, mode = "resume" }) => {
               {renderExperienceSection()}
               {renderProjectsSection()}
               {renderEducationSection()}
+              {renderCertificationsSection()}
             </div>
           </div>
         );
@@ -363,6 +405,7 @@ const ResumePreview = ({ resumeData, mode = "resume" }) => {
               {renderSummarySection()}
               {renderExperienceSection()}
               {renderEducationSection()}
+              {renderCertificationsSection()}
               {renderProjectsSection()}
               {renderSkillsSection(false)}
             </div>
@@ -388,6 +431,7 @@ const ResumePreview = ({ resumeData, mode = "resume" }) => {
               {renderExperienceSection()}
               {renderProjectsSection()}
               {renderEducationSection()}
+              {renderCertificationsSection()}
             </div>
           </div>
         );
@@ -409,6 +453,7 @@ const ResumePreview = ({ resumeData, mode = "resume" }) => {
               {renderExperienceSection()}
               {renderProjectsSection()}
               {renderEducationSection()}
+              {renderCertificationsSection()}
               {renderSkillsSection(true)}
             </div>
             <div className="elegant-bottom-bar" style={{ backgroundColor: "var(--theme-color)" }} />
@@ -436,6 +481,7 @@ const ResumePreview = ({ resumeData, mode = "resume" }) => {
                 </div>
                 <div className="compact-side-col">
                   {renderEducationSection()}
+              {renderCertificationsSection()}
                   {renderSkillsSection(true)}
                 </div>
               </div>
@@ -459,6 +505,7 @@ const ResumePreview = ({ resumeData, mode = "resume" }) => {
               <div className="timeline-spine">
                 {renderExperienceSection()}
                 {renderEducationSection()}
+              {renderCertificationsSection()}
                 {renderProjectsSection()}
               </div>
               {renderSkillsSection(true)}
@@ -492,6 +539,7 @@ const ResumePreview = ({ resumeData, mode = "resume" }) => {
                 <div className="modern-right-col">
                   {renderSkillsSection(true)}
                   {renderEducationSection()}
+              {renderCertificationsSection()}
                 </div>
               </div>
             </div>

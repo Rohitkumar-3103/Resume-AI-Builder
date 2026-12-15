@@ -946,6 +946,13 @@ const resumeDataToText = (data = {}) => {
       .join("\n");
     if (edu) parts.push(`Education:\n${edu}`);
   }
+  if (Array.isArray(data.certifications) && data.certifications.length) {
+    const certs = data.certifications
+      .filter((c) => c.title || c.issuer)
+      .map((c) => `${c.title || ""} - ${c.issuer || ""} (${c.date || ""})\n${c.description || ""}`)
+      .join("\n\n");
+    if (certs) parts.push(`Training & Certifications:\n${certs}`);
+  }
   return parts.join("\n\n").trim();
 };
 

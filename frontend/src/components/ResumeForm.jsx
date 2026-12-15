@@ -228,6 +228,7 @@ const ResumeForm = ({ resumeData, setResumeData, onOpenAIDetector }) => {
     { id: "personal", label: "Personal Details", subtitle: "Name, headline, contact info & photo", icon: "👤" },
     { id: "summary", label: "Professional Summary", subtitle: "Executive pitch, 1-click AI & humanizer", icon: "📝" },
     { id: "experience", label: "Work Experience", subtitle: "Roles, achievements & STAR formula bullets", icon: "💼" },
+    { id: "certifications", label: "Training & Certifications", subtitle: "Bootcamps, courses & verified certificates", icon: "📜" },
     { id: "education", label: "Education", subtitle: "Degrees, institutions & academic honors", icon: "🎓" },
     { id: "projects", label: "Projects", subtitle: "Key builds, technologies & public links", icon: "💻" },
     { id: "skills", label: "Skills & Keywords", subtitle: "Core competencies & ATS keyword tags", icon: "⚡" },
@@ -644,11 +645,96 @@ const ResumeForm = ({ resumeData, setResumeData, onOpenAIDetector }) => {
                         role: "",
                         startDate: "",
                         endDate: "",
+                        certificateLink: "",
                         description: ""
                       })
                     }
                   >
                     + Add Experience
+                  </button>
+                </div>
+              )}
+
+              {/* TRAINING & CERTIFICATIONS SECTION */}
+              {sec.id === "certifications" && (
+                <div className="dynamic-list">
+                  {(resumeData.certifications || []).map((cert, idx) => (
+                    <div key={idx} className="dynamic-item-card">
+                      <div className="dynamic-item-header">
+                        <h4>Training / Certification #{idx + 1}</h4>
+                        <button
+                          type="button"
+                          className="remove-item-btn"
+                          onClick={() => removeArrayItem("certifications", idx)}
+                        >
+                          ✕ Remove
+                        </button>
+                      </div>
+                      <div className="form-group-row">
+                        <div className="form-group">
+                          <label>Program / Certificate Title</label>
+                          <input
+                            type="text"
+                            value={cert.title || ""}
+                            onChange={(e) => handleArrayChange("certifications", idx, "title", e.target.value)}
+                            placeholder="e.g. Artificial Intelligence Training"
+                          />
+                        </div>
+                        <div className="form-group">
+                          <label>Organization / Issuer</label>
+                          <input
+                            type="text"
+                            value={cert.issuer || ""}
+                            onChange={(e) => handleArrayChange("certifications", idx, "issuer", e.target.value)}
+                            placeholder="e.g. Teachnook"
+                          />
+                        </div>
+                      </div>
+                      <div className="form-group-row">
+                        <div className="form-group">
+                          <label>Date / Duration</label>
+                          <input
+                            type="text"
+                            value={cert.date || ""}
+                            onChange={(e) => handleArrayChange("certifications", idx, "date", e.target.value)}
+                            placeholder="e.g. Jun 2025 – Aug 2025"
+                          />
+                        </div>
+                        <div className="form-group">
+                          <label>Certificate Link (Optional)</label>
+                          <input
+                            type="url"
+                            value={cert.certificateLink || ""}
+                            onChange={(e) => handleArrayChange("certifications", idx, "certificateLink", e.target.value)}
+                            placeholder="https://..."
+                          />
+                        </div>
+                      </div>
+                      <div className="form-group">
+                        <label>Description (Optional)</label>
+                        <textarea
+                          rows="2"
+                          value={cert.description || ""}
+                          onChange={(e) => handleArrayChange("certifications", idx, "description", e.target.value)}
+                          placeholder="Key topics, tools, or project outcomes..."
+                        />
+                      </div>
+                    </div>
+                  ))}
+                  <button
+                    type="button"
+                    className="add-item-btn"
+                    onClick={() =>
+                      addArrayItem("certifications", {
+                        title: "",
+                        issuer: "",
+                        date: "",
+                        certificateLink: "",
+                        description: ""
+                      })
+                    }
+                  >
+                    + Add Training / Certification
                   </button>
                 </div>
               )}
