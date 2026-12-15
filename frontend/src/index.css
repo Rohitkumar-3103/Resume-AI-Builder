@@ -6180,7 +6180,7 @@ body.light-theme .doc-actions-secondary-row .doc-mini-action.btn-delete:hover {
   margin-bottom: 2.5rem;
 }
 
-.ats-pill-badge, .parser-hero-badge, .coach-hero-badge-badge {
+.ats-pill-badge, .parser-hero-badge, .coach-hero-badge {
   display: inline-flex;
   align-items: center;
   gap: 0.4rem;
