@@ -77,6 +77,10 @@ const Navbar = ({ token, onLogout, theme, onToggleTheme }) => {
               <span className="nav-icon">🧭</span>
               <span>Skill Sync</span>
             </Link>
+            <Link to="/interview-coach" className={`nav-link-item ${isActive("/interview-coach")}`}>
+              <span className="nav-icon">🎤</span>
+              <span>Interview Coach</span>
+            </Link>
           </nav>
         )}
 
@@ -156,6 +160,9 @@ const Navbar = ({ token, onLogout, theme, onToggleTheme }) => {
                 </Link>
                 <Link to="/skill-gap" className={`mobile-nav-item ${isActive("/skill-gap")}`}>
                   <span className="nav-icon">🧭</span> Skill Sync
+                </Link>
+                <Link to="/interview-coach" className={`mobile-nav-item ${isActive("/interview-coach")}`}>
+                  <span className="nav-icon">🎤</span> Interview Coach
                 </Link>
                 <div className="mobile-drawer-footer">
                   <Link to="/editor/create" className="mobile-create-btn">

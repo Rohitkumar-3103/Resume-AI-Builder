@@ -9,6 +9,7 @@ import ResumeParser from "./pages/ResumeParser";
 import CoverTemplates from "./pages/CoverTemplates";
 import CoverPageBuilder from "./pages/CoverPageBuilder";
 import SkillSyncHub from "./pages/SkillSyncHub";
+import InterviewCoach from "./pages/InterviewCoach";
 import Navbar from "./components/Navbar";
 
 function ProtectedRoute({ token, children }) {
@@ -98,7 +99,14 @@ function App() {
             <Route path="/create" element={<CoverPageBuilder />} />
             <Route path="/create-cover" element={<CoverPageBuilder />} />
             <Route path="/cover-page" element={<CoverPageBuilder />} />
-            <Route path="/interview-coach" element={<Navigate to="/dashboard" replace />} />
+            <Route
+              path="/interview-coach"
+              element={
+                <ProtectedRoute token={token}>
+                  <InterviewCoach />
+                </ProtectedRoute>
+              }
+            />
             <Route 
               path="/editor/create" 
               element={

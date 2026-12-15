@@ -73,6 +73,8 @@ ResumeCraft empowers job seekers and students to build recruiter-grade resumes, 
   7. **Elegant Border**: Framed layout with theme accent lines, refined typography, and balanced spacing.
   8. **Compact One-Page**: High-density layout engineered to fit extensive experience onto a single page.
   9. **Timeline Career**: Chronological vertical timeline connector rail showing continuous career progression.
+- **Dedicated Sections & Verified Links**: Includes **Work Experience** (with optional clickable `Certificate ↗` links), **Training & Certifications**, **Education**, **Projects**, **Skills**, and **Cover Letter**.
+- **In-Editor 10-Parameter Live Re-Score**: Click **📊 Re-Score Resume** directly in the Live Editor toolbar (`POST /api/ai/analyze-resume`) to re-evaluate your edited resume across all 10 parameters without re-uploading a PDF.
 - Custom theme color picker and accent bubble presets.
 - Profile picture upload with local asset storage, plus **LinkedIn & GitHub** profile link fields.
 - Instant high-fidelity **PDF Export** (`html2pdf.js`) and **Word Export** (`.docx`).

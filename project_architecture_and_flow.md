@@ -257,7 +257,8 @@ The scoring system evaluates candidate resumes against 10 explicit recruiting pa
 | `PUT` | `/api/resumes/:id` | JWT Bearer | Update existing resume document |
 | `DELETE` | `/api/resumes/:id` | JWT Bearer | Delete resume document |
 | `POST` | `/api/resumes/upload` | JWT Bearer | Upload profile photo (Multer) |
-| `POST` | `/api/ai/parse-resume-file` | Optional Auth | Resilient PDF/DOCX buffer parsing & 10-Parameter Scoring |
+| `POST` | `/api/ai/parse-resume-file` | JWT Bearer | Resilient PDF/DOCX buffer parsing & 10-Parameter Scoring |
+| `POST` | `/api/ai/analyze-resume` | JWT Bearer | In-editor 10-Parameter live resume re-scoring from structured JSON |
 | `POST` | `/api/ai/match-ats` | JWT Bearer | ATS screening scoring, keyword gaps, and Before/After boost |
 | `POST` | `/api/ai/interview-prep` | JWT Bearer | Mock interview questions with STAR answers |
 | `POST` | `/api/ai/detect` | JWT Bearer | AI authenticity scoring & cliché auditor |
