@@ -235,14 +235,14 @@ const Editor = () => {
     html2pdf().from(element).set(opt).save();
   };
 
-  const handleDownloadWord = () => {
+  const handleDownloadWord = async () => {
     const element = document.getElementById("resume-preview-container");
     if (!element) return;
 
     const documentName = previewMode === "coverLetter" ? "CoverLetter" : "Resume";
     const filename = `${resumeData.personalInfo?.fullName || documentName}_${resumeData.title || "Resume"}.docx`;
 
-    downloadAsWord(element, filename);
+    await downloadAsWord(resumeData, filename, previewMode, element);
   };
 
   if (loading) {

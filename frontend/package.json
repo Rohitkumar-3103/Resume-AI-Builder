@@ -2,7 +2,6 @@
   "name": "resume-ai-builder",
   "private": true,
   "version": "2.0.0",
-
   "type": "module",
   "scripts": {
     "dev": "vite",
@@ -12,6 +11,7 @@
   },
   "dependencies": {
     "axios": "^1.18.0",
+    "docx": "^9.16.2",
     "html2pdf.js": "^0.14.0",
     "react": "^19.2.6",
     "react-dom": "^19.2.6",
